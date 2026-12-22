@@ -10,11 +10,11 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 
 | Package               | What                                         | Status  |
 | --------------------- | -------------------------------------------- | ------- |
-| `@pilo/postgres`      | PostgreSQL with backup and restore operators | planned |
+| `@pilo/postgres`      | PostgreSQL with backup and restore operators | written |
 | `@pilo/mysql`         | MySQL                                        | planned |
 | `@pilo/mariadb`       | MariaDB                                      | planned |
 | `@pilo/mongo`         | MongoDB                                      | planned |
-| `@pilo/redis`         | Redis                                        | planned |
+| `@pilo/redis`         | Redis                                        | written |
 | `@pilo/valkey`        | Valkey                                       | planned |
 | `@pilo/memcached`     | Memcached                                    | planned |
 | `@pilo/clickhouse`    | ClickHouse                                   | planned |
@@ -32,7 +32,7 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 
 | Package             | What                                     | Status  |
 | ------------------- | ---------------------------------------- | ------- |
-| `@pilo/caddy`       | Caddy reverse proxy with automatic HTTPS | planned |
+| `@pilo/caddy`       | Caddy reverse proxy with automatic HTTPS | written |
 | `@pilo/nginx`       | Nginx                                    | planned |
 | `@pilo/traefik`     | Traefik                                  | planned |
 | `@pilo/haproxy`     | HAProxy                                  | planned |
@@ -166,7 +166,7 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 | `@pilo/channel-slack`      | Slack              | planned |
 | `@pilo/channel-discord`    | Discord            | planned |
 | `@pilo/channel-telegram`   | Telegram           | planned |
-| `@pilo/channel-webhook`    | Generic webhook    | planned |
+| `@pilo/channel-webhook`    | Generic webhook    | written |
 | `@pilo/channel-teams`      | Microsoft Teams    | planned |
 | `@pilo/channel-mattermost` | Mattermost         | planned |
 | `@pilo/channel-matrix`     | Matrix             | planned |
