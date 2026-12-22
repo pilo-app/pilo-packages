@@ -1,0 +1,208 @@
+# Packages
+
+141 packages are on the list.
+
+Everything here is **planned**: no package has been written or published yet. Order: databases and proxies first, then channels, then Templates.
+
+Statuses: `planned`, `in progress`, `published`.
+
+## Databases and caches (`actions/`)
+
+| Package               | What                                         | Status  |
+| --------------------- | -------------------------------------------- | ------- |
+| `@pilo/postgres`      | PostgreSQL with backup and restore operators | planned |
+| `@pilo/mysql`         | MySQL                                        | planned |
+| `@pilo/mariadb`       | MariaDB                                      | planned |
+| `@pilo/mongo`         | MongoDB                                      | planned |
+| `@pilo/redis`         | Redis                                        | planned |
+| `@pilo/valkey`        | Valkey                                       | planned |
+| `@pilo/memcached`     | Memcached                                    | planned |
+| `@pilo/clickhouse`    | ClickHouse                                   | planned |
+| `@pilo/influxdb`      | InfluxDB                                     | planned |
+| `@pilo/timescaledb`   | TimescaleDB                                  | planned |
+| `@pilo/elasticsearch` | Elasticsearch                                | planned |
+| `@pilo/opensearch`    | OpenSearch                                   | planned |
+| `@pilo/meilisearch`   | Meilisearch                                  | planned |
+| `@pilo/typesense`     | Typesense                                    | planned |
+| `@pilo/neo4j`         | Neo4j                                        | planned |
+| `@pilo/cassandra`     | Cassandra                                    | planned |
+| `@pilo/sqlite-volume` | SQLite file on a volume with backup          | planned |
+
+## Proxies, web servers and networking
+
+| Package             | What                                     | Status  |
+| ------------------- | ---------------------------------------- | ------- |
+| `@pilo/caddy`       | Caddy reverse proxy with automatic HTTPS | planned |
+| `@pilo/nginx`       | Nginx                                    | planned |
+| `@pilo/traefik`     | Traefik                                  | planned |
+| `@pilo/haproxy`     | HAProxy                                  | planned |
+| `@pilo/static-site` | Static site publishing                   | planned |
+| `@pilo/cloudflared` | Cloudflare Tunnel                        | planned |
+| `@pilo/tailscale`   | Tailscale node                           | planned |
+| `@pilo/wireguard`   | WireGuard                                | planned |
+| `@pilo/coredns`     | CoreDNS                                  | planned |
+| `@pilo/pihole`      | Pi-hole                                  | planned |
+
+## Runtimes and apps
+
+| Package              | What                                         | Status  |
+| -------------------- | -------------------------------------------- | ------- |
+| `@pilo/http-service` | Generic container service with health checks | planned |
+| `@pilo/node-app`     | Node.js app                                  | planned |
+| `@pilo/bun-app`      | Bun app                                      | planned |
+| `@pilo/python-app`   | Python app (gunicorn/uvicorn)                | planned |
+| `@pilo/go-app`       | Go binary service                            | planned |
+| `@pilo/php-fpm`      | PHP-FPM                                      | planned |
+| `@pilo/laravel`      | Laravel app                                  | planned |
+| `@pilo/rails`        | Ruby on Rails app                            | planned |
+| `@pilo/django`       | Django app                                   | planned |
+| `@pilo/spring-boot`  | Spring Boot app                              | planned |
+| `@pilo/dotnet-app`   | .NET app                                     | planned |
+| `@pilo/worker`       | Background worker                            | planned |
+| `@pilo/cron`         | Scheduled command                            | planned |
+
+## Messaging and storage
+
+| Package           | What                 | Status  |
+| ----------------- | -------------------- | ------- |
+| `@pilo/rabbitmq`  | RabbitMQ             | planned |
+| `@pilo/nats`      | NATS                 | planned |
+| `@pilo/kafka`     | Kafka (KRaft)        | planned |
+| `@pilo/mosquitto` | MQTT broker          | planned |
+| `@pilo/minio`     | MinIO object storage | planned |
+| `@pilo/syncthing` | Syncthing            | planned |
+| `@pilo/nextcloud` | Nextcloud            | planned |
+| `@pilo/samba`     | Samba share          | planned |
+
+## Observability and operations
+
+| Package               | What                     | Status  |
+| --------------------- | ------------------------ | ------- |
+| `@pilo/grafana`       | Grafana                  | planned |
+| `@pilo/prometheus`    | Prometheus               | planned |
+| `@pilo/loki`          | Loki                     | planned |
+| `@pilo/promtail`      | Promtail                 | planned |
+| `@pilo/alertmanager`  | Alertmanager             | planned |
+| `@pilo/node-exporter` | Node exporter            | planned |
+| `@pilo/cadvisor`      | cAdvisor                 | planned |
+| `@pilo/uptime-kuma`   | Uptime Kuma              | planned |
+| `@pilo/netdata`       | Netdata                  | planned |
+| `@pilo/tempo`         | Tempo                    | planned |
+| `@pilo/jaeger`        | Jaeger                   | planned |
+| `@pilo/kibana`        | Kibana                   | planned |
+| `@pilo/sentry`        | Sentry (self-hosted)     | planned |
+| `@pilo/portainer`     | Portainer                | planned |
+| `@pilo/watchtower`    | Watchtower image updates | planned |
+
+## Developer and CI tools
+
+| Package                | What                   | Status  |
+| ---------------------- | ---------------------- | ------- |
+| `@pilo/gitea`          | Gitea                  | planned |
+| `@pilo/forgejo`        | Forgejo                | planned |
+| `@pilo/gitlab-runner`  | GitLab Runner          | planned |
+| `@pilo/github-runner`  | GitHub Actions runner  | planned |
+| `@pilo/drone`          | Drone CI               | planned |
+| `@pilo/registry`       | Docker registry        | planned |
+| `@pilo/harbor`         | Harbor                 | planned |
+| `@pilo/verdaccio`      | Verdaccio npm registry | planned |
+| `@pilo/code-server`    | code-server            | planned |
+| `@pilo/n8n`            | n8n                    | planned |
+| `@pilo/directus`       | Directus               | planned |
+| `@pilo/strapi`         | Strapi                 | planned |
+| `@pilo/ghost`          | Ghost                  | planned |
+| `@pilo/wordpress`      | WordPress              | planned |
+| `@pilo/grafana-oncall` | Grafana OnCall         | planned |
+
+## Security and identity
+
+| Package             | What            | Status  |
+| ------------------- | --------------- | ------- |
+| `@pilo/vault`       | HashiCorp Vault | planned |
+| `@pilo/keycloak`    | Keycloak        | planned |
+| `@pilo/authentik`   | authentik       | planned |
+| `@pilo/authelia`    | Authelia        | planned |
+| `@pilo/vaultwarden` | Vaultwarden     | planned |
+| `@pilo/crowdsec`    | CrowdSec        | planned |
+| `@pilo/fail2ban`    | fail2ban        | planned |
+| `@pilo/certbot`     | Certbot         | planned |
+
+## Jobs (`actions/`, kind `job`)
+
+| Package               | What                                        | Status  |
+| --------------------- | ------------------------------------------- | ------- |
+| `@pilo/db-backup`     | Nightly database backup to local disk or S3 | planned |
+| `@pilo/db-migrate`    | Run migrations before a release             | planned |
+| `@pilo/s3-sync`       | Sync a folder with S3-compatible storage    | planned |
+| `@pilo/rsync`         | rsync between Hosts                         | planned |
+| `@pilo/restic`        | restic backups                              | planned |
+| `@pilo/docker-prune`  | Clean unused images and volumes             | planned |
+| `@pilo/log-rotate`    | Rotate logs                                 | planned |
+| `@pilo/ssl-renew`     | Renew certificates                          | planned |
+| `@pilo/healthcheck`   | HTTP/TCP check with retries                 | planned |
+| `@pilo/file-transfer` | Copy files between Hosts                    | planned |
+
+## Host management and cloud connectors
+
+| Package                | What                   | Status  |
+| ---------------------- | ---------------------- | ------- |
+| `@pilo/docker-host`    | Docker on a Host       | planned |
+| `@pilo/swarm`          | Docker Swarm node      | planned |
+| `@pilo/k3s`            | k3s node               | planned |
+| `@pilo/ufw`            | Firewall rules         | planned |
+| `@pilo/systemd-unit`   | Systemd service        | planned |
+| `@pilo/ssh-keys`       | Authorized keys        | planned |
+| `@pilo/hetzner`        | Hetzner Cloud          | planned |
+| `@pilo/digitalocean`   | DigitalOcean           | planned |
+| `@pilo/aws-ec2`        | AWS EC2                | planned |
+| `@pilo/cloudflare-dns` | Cloudflare DNS records | planned |
+| `@pilo/route53`        | Route 53 records       | planned |
+
+## Notification channels (`channels/`)
+
+| Package                    | What               | Status  |
+| -------------------------- | ------------------ | ------- |
+| `@pilo/channel-email`      | Email (SMTP)       | planned |
+| `@pilo/channel-slack`      | Slack              | planned |
+| `@pilo/channel-discord`    | Discord            | planned |
+| `@pilo/channel-telegram`   | Telegram           | planned |
+| `@pilo/channel-webhook`    | Generic webhook    | planned |
+| `@pilo/channel-teams`      | Microsoft Teams    | planned |
+| `@pilo/channel-mattermost` | Mattermost         | planned |
+| `@pilo/channel-matrix`     | Matrix             | planned |
+| `@pilo/channel-ntfy`       | ntfy               | planned |
+| `@pilo/channel-pushover`   | Pushover           | planned |
+| `@pilo/channel-pagerduty`  | PagerDuty          | planned |
+| `@pilo/channel-opsgenie`   | Opsgenie           | planned |
+| `@pilo/channel-twilio-sms` | SMS through Twilio | planned |
+| `@pilo/channel-gotify`     | Gotify             | planned |
+
+## Stack Templates (`templates/`, after `instantiate-template`)
+
+| Package                     | What                               | Status  |
+| --------------------------- | ---------------------------------- | ------- |
+| `@pilo/node-postgres-redis` | Node + Postgres + Redis            | planned |
+| `@pilo/mern`                | MongoDB, Express, React, Node      | planned |
+| `@pilo/laravel-mysql`       | Laravel + MySQL + worker           | planned |
+| `@pilo/django-postgres`     | Django + Postgres + Redis + worker | planned |
+| `@pilo/rails-postgres`      | Rails + Postgres + Redis           | planned |
+| `@pilo/wordpress-mariadb`   | WordPress + MariaDB + Caddy        | planned |
+| `@pilo/proxy-app-db`        | Reverse proxy + app + database     | planned |
+| `@pilo/monitoring`          | Grafana + Prometheus + Loki        | planned |
+| `@pilo/elk`                 | Elasticsearch + Kibana             | planned |
+| `@pilo/ghost-blog`          | Ghost + MySQL                      | planned |
+| `@pilo/nextcloud-stack`     | Nextcloud + Postgres + Redis       | planned |
+| `@pilo/gitea-stack`         | Gitea + Postgres + runner          | planned |
+| `@pilo/n8n-stack`           | n8n + Postgres                     | planned |
+| `@pilo/keycloak-stack`      | Keycloak + Postgres                | planned |
+| `@pilo/static-cdn`          | Static site behind Caddy           | planned |
+
+## Workflow Templates
+
+| Package                     | What                                    | Status  |
+| --------------------------- | --------------------------------------- | ------- |
+| `@pilo/deploy-and-notify`   | Test, build, deploy, notify             | planned |
+| `@pilo/nightly-backup`      | Nightly database backup and prune       | planned |
+| `@pilo/blue-green-deploy`   | Blue-green deploy with a health gate    | planned |
+| `@pilo/certificate-renewal` | Renew certificates and reload the proxy | planned |
+| `@pilo/db-migrate-release`  | Migrate, then release                   | planned |
