@@ -1,0 +1,26 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/channel-email"
+displayName: Email
+version: 1.0.0
+kind: channel
+description: Sends notifications as email through any SMTP server.
+license: MIT
+homepage: https://www.rfc-editor.org/rfc/rfc5321
+categories: [notifications]
+tags: [email, smtp, notifications]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [curl, jq]
+permissions:
+  network: egress
+  mounts: []
+  privileged: false
+  hostAdmin: false
+entrypoints:
+  send: scripts/send.sh
+operators:
+  send_test: scripts/operators/send-test.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

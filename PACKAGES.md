@@ -2,21 +2,32 @@
 
 141 packages are on the list.
 
-Four packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
+20 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
-Statuses: `planned`, `written` (passes the Hub's publish checks and was run locally), `published`.
+Statuses: `planned`, `written` (passes the Hub's publish checks and was run locally), `published`, `dropped`.
+
+## How versions are chosen
+
+A package's version is the upstream version it pins, and the image is pinned by digest. Each package follows the latest
+stable release of the project, read from the project's own registry and image documentation when the package was
+written. Where a project has a long-term support line that its vendor recommends for production, the package follows
+that line and its README says so: MySQL 9.7 (Innovation releases such as 26.10 are supported only until the next one),
+MariaDB 12.3 (13.1 is the rolling line) and Nginx 1.30 (the stable branch; 1.31 is mainline).
+
+`minio` is dropped: MinIO's community edition is no longer maintained and has no official image. An S3-compatible
+store that is maintained will take its place.
 
 ## Databases and caches (`actions/`)
 
 | Package               | What                                         | Status  |
 | --------------------- | -------------------------------------------- | ------- |
 | `@pilo/postgres`      | PostgreSQL with backup and restore operators | written |
-| `@pilo/mysql`         | MySQL                                        | planned |
-| `@pilo/mariadb`       | MariaDB                                      | planned |
-| `@pilo/mongo`         | MongoDB                                      | planned |
+| `@pilo/mysql`         | MySQL                                        | written |
+| `@pilo/mariadb`       | MariaDB                                      | written |
+| `@pilo/mongo`         | MongoDB                                      | written |
 | `@pilo/redis`         | Redis                                        | written |
-| `@pilo/valkey`        | Valkey                                       | planned |
-| `@pilo/memcached`     | Memcached                                    | planned |
+| `@pilo/valkey`        | Valkey                                       | written |
+| `@pilo/memcached`     | Memcached                                    | written |
 | `@pilo/clickhouse`    | ClickHouse                                   | planned |
 | `@pilo/influxdb`      | InfluxDB                                     | planned |
 | `@pilo/timescaledb`   | TimescaleDB                                  | planned |
@@ -33,7 +44,7 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 | Package             | What                                     | Status  |
 | ------------------- | ---------------------------------------- | ------- |
 | `@pilo/caddy`       | Caddy reverse proxy with automatic HTTPS | written |
-| `@pilo/nginx`       | Nginx                                    | planned |
+| `@pilo/nginx`       | Nginx                                    | written |
 | `@pilo/traefik`     | Traefik                                  | planned |
 | `@pilo/haproxy`     | HAProxy                                  | planned |
 | `@pilo/static-site` | Static site publishing                   | planned |
@@ -47,7 +58,7 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 
 | Package              | What                                         | Status  |
 | -------------------- | -------------------------------------------- | ------- |
-| `@pilo/http-service` | Generic container service with health checks | planned |
+| `@pilo/http-service` | Generic container service with health checks | written |
 | `@pilo/node-app`     | Node.js app                                  | planned |
 | `@pilo/bun-app`      | Bun app                                      | planned |
 | `@pilo/python-app`   | Python app (gunicorn/uvicorn)                | planned |
@@ -65,11 +76,11 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 
 | Package           | What                 | Status  |
 | ----------------- | -------------------- | ------- |
-| `@pilo/rabbitmq`  | RabbitMQ             | planned |
-| `@pilo/nats`      | NATS                 | planned |
+| `@pilo/rabbitmq`  | RabbitMQ             | written |
+| `@pilo/nats`      | NATS                 | written |
 | `@pilo/kafka`     | Kafka (KRaft)        | planned |
 | `@pilo/mosquitto` | MQTT broker          | planned |
-| `@pilo/minio`     | MinIO object storage | planned |
+| `@pilo/minio`     | MinIO object storage | dropped |
 | `@pilo/syncthing` | Syncthing            | planned |
 | `@pilo/nextcloud` | Nextcloud            | planned |
 | `@pilo/samba`     | Samba share          | planned |
@@ -78,14 +89,14 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 
 | Package               | What                     | Status  |
 | --------------------- | ------------------------ | ------- |
-| `@pilo/grafana`       | Grafana                  | planned |
-| `@pilo/prometheus`    | Prometheus               | planned |
+| `@pilo/grafana`       | Grafana                  | written |
+| `@pilo/prometheus`    | Prometheus               | written |
 | `@pilo/loki`          | Loki                     | planned |
 | `@pilo/promtail`      | Promtail                 | planned |
 | `@pilo/alertmanager`  | Alertmanager             | planned |
 | `@pilo/node-exporter` | Node exporter            | planned |
 | `@pilo/cadvisor`      | cAdvisor                 | planned |
-| `@pilo/uptime-kuma`   | Uptime Kuma              | planned |
+| `@pilo/uptime-kuma`   | Uptime Kuma              | written |
 | `@pilo/netdata`       | Netdata                  | planned |
 | `@pilo/tempo`         | Tempo                    | planned |
 | `@pilo/jaeger`        | Jaeger                   | planned |
@@ -162,10 +173,10 @@ Statuses: `planned`, `written` (passes the Hub's publish checks and was run loca
 
 | Package                    | What               | Status  |
 | -------------------------- | ------------------ | ------- |
-| `@pilo/channel-email`      | Email (SMTP)       | planned |
-| `@pilo/channel-slack`      | Slack              | planned |
-| `@pilo/channel-discord`    | Discord            | planned |
-| `@pilo/channel-telegram`   | Telegram           | planned |
+| `@pilo/channel-email`      | Email (SMTP)       | written |
+| `@pilo/channel-slack`      | Slack              | written |
+| `@pilo/channel-discord`    | Discord            | written |
+| `@pilo/channel-telegram`   | Telegram           | written |
 | `@pilo/channel-webhook`    | Generic webhook    | written |
 | `@pilo/channel-teams`      | Microsoft Teams    | planned |
 | `@pilo/channel-mattermost` | Mattermost         | planned |

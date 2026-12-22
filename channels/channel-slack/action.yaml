@@ -1,0 +1,26 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/channel-slack"
+displayName: Slack
+version: 1.0.0
+kind: channel
+description: Posts notifications to a Slack channel through an incoming webhook.
+license: MIT
+homepage: https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/
+categories: [notifications]
+tags: [slack, chat, notifications]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [curl, jq]
+permissions:
+  network: egress
+  mounts: []
+  privileged: false
+  hostAdmin: false
+entrypoints:
+  send: scripts/send.sh
+operators:
+  send_test: scripts/operators/send-test.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

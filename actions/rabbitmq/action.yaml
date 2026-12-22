@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/rabbitmq"
+displayName: RabbitMQ
+version: 4.4.2
+kind: service
+description: RabbitMQ 4 message broker with the management UI, a required password and a persistent volume.
+license: MIT
+homepage: https://www.rabbitmq.com
+categories: [messaging]
+tags: [rabbitmq, amqp, queue, broker]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

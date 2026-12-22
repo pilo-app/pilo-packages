@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "SMTP_HOST": {
+      "type": "string",
+      "title": "SMTP server",
+      "description": "For example smtp.example.com."
+    },
+    "SMTP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 587,
+      "description": "587 for STARTTLS, 465 for TLS, 25 for none."
+    },
+    "SMTP_SECURITY": {
+      "type": "string",
+      "title": "Security",
+      "default": "starttls",
+      "enum": [
+        "starttls",
+        "tls",
+        "none"
+      ],
+      "description": "starttls upgrades the connection and refuses to continue without it; tls connects encrypted; none is for a trusted local relay only."
+    },
+    "SMTP_USER": {
+      "type": "string",
+      "title": "User",
+      "default": "",
+      "description": "Leave empty when the server needs no sign-in."
+    },
+    "SMTP_FROM": {
+      "type": "string",
+      "title": "From address",
+      "description": "For example pilo@example.com."
+    },
+    "SMTP_TO": {
+      "type": "string",
+      "title": "To address",
+      "description": "One address, or several separated by commas."
+    },
+    "SMTP_TIMEOUT_SECONDS": {
+      "type": "number",
+      "title": "Timeout (seconds)",
+      "default": 10,
+      "description": "How long to wait before the delivery counts as failed."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "SMTP_HOST",
+    "SMTP_FROM",
+    "SMTP_TO"
+  ]
+}

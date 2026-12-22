@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "PROMETHEUS_TARGETS": {
+      "type": "string",
+      "title": "Targets",
+      "default": "",
+      "description": "Comma-separated host:port addresses to scrape at /metrics, for example host.docker.internal:9100,app:3000. Prometheus always scrapes itself."
+    },
+    "PROMETHEUS_RETENTION": {
+      "type": "string",
+      "title": "Retention",
+      "default": "15d",
+      "description": "How long to keep samples, for example 30d."
+    },
+    "PROMETHEUS_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 9090,
+      "description": "The Host port Prometheus is published on."
+    },
+    "PROMETHEUS_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

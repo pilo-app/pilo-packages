@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "DISCORD_TIMEOUT_SECONDS": {
+      "type": "number",
+      "title": "Timeout (seconds)",
+      "default": 10,
+      "description": "How long to wait before the delivery counts as failed."
+    }
+  },
+  "additionalProperties": false
+}

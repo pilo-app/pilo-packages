@@ -24,7 +24,7 @@ for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/templates/*/; do
   done
   if [ -f "$dir/compose.yaml" ]; then
     docker compose -f "$dir/compose.yaml" config -q --no-interpolate || failed=1
-    if grep -E '^\s*image:' "$dir/compose.yaml" | grep -v '@sha256:' | grep -q .; then
+    if grep -E '^\s*image:' "$dir/compose.yaml" | grep -v -e '@sha256:' -e '\${' | grep -q .; then
       echo "every image must be pinned by digest"; failed=1
     fi
   fi

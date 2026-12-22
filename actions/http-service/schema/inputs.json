@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "APP_IMAGE": {
+      "type": "string",
+      "title": "Image",
+      "description": "The container image to run. Pin it by digest (name@sha256:...) so the Node always runs the same bytes."
+    },
+    "APP_CONTAINER_PORT": {
+      "type": "number",
+      "title": "Container port",
+      "default": 8080,
+      "description": "The port the application listens on inside the container."
+    },
+    "APP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 8080,
+      "description": "The Host port the application is published on."
+    },
+    "APP_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "APP_IMAGE"
+  ]
+}

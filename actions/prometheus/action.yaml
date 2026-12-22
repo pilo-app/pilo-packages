@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/prometheus"
+displayName: Prometheus
+version: 3.17.0
+kind: service
+description: Prometheus 3 with the targets you list, a retention period and a persistent volume.
+license: MIT
+homepage: https://prometheus.io
+categories: [observability]
+tags: [prometheus, metrics, monitoring, alerting]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

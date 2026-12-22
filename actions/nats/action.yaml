@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/nats"
+displayName: NATS
+version: 2.15.4
+kind: service
+description: NATS server with JetStream persistence, a required password and a readiness gate.
+license: MIT
+homepage: https://nats.io
+categories: [messaging]
+tags: [nats, jetstream, messaging, streaming]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

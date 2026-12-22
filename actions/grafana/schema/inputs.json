@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "GF_SECURITY_ADMIN_USER": {
+      "type": "string",
+      "title": "Admin user",
+      "default": "admin",
+      "description": "Created on first start."
+    },
+    "GRAFANA_PROMETHEUS_URL": {
+      "type": "string",
+      "title": "Prometheus URL",
+      "default": "",
+      "description": "When set, a Prometheus data source with this URL is added, for example http://host.docker.internal:9090."
+    },
+    "GRAFANA_ROOT_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "default": "",
+      "description": "The address people open Grafana at, so links and redirects are right behind a proxy. Empty uses the Host port."
+    },
+    "GRAFANA_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 3000,
+      "description": "The Host port Grafana is published on."
+    },
+    "GRAFANA_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

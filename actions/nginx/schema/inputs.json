@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "NGINX_SERVER_NAME": {
+      "type": "string",
+      "title": "Server name",
+      "default": "_",
+      "description": "The host name to answer to. _ answers to any name."
+    },
+    "NGINX_UPSTREAM": {
+      "type": "string",
+      "title": "Upstream",
+      "description": "Where to send requests, with the scheme: http://10.0.0.5:3000 or http://host.docker.internal:3000 for a service published on this Host."
+    },
+    "NGINX_MAX_BODY": {
+      "type": "string",
+      "title": "Largest request body",
+      "default": "10m",
+      "description": "For example 100m for uploads."
+    },
+    "NGINX_HTTP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 80,
+      "description": "The Host port HTTP is published on."
+    },
+    "NGINX_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "0.0.0.0",
+      "description": "0.0.0.0 serves the network; 127.0.0.1 keeps it on the Host."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "NGINX_UPSTREAM"
+  ]
+}

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/nginx"
+displayName: Nginx
+version: 1.30.9
+kind: service
+description: Nginx reverse proxy for one site and one upstream, with WebSocket support and a readiness gate.
+license: MIT
+homepage: https://nginx.org
+categories: [networking, proxies]
+tags: [nginx, proxy, web-server]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -6,12 +6,15 @@ set -eu
 body="$(cat)"
 timeout="${WEBHOOK_TIMEOUT_SECONDS:-10}"
 
+# Quotes and backslashes in a value must be escaped inside a curl config.
+esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+
 # The URL goes in through a config on stdin, so it does not appear in the process list.
 if [ -n "${WEBHOOK_SECRET:-}" ]; then
   signature="sha256=$(printf '%s' "$body" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | sed 's/^.* //')"
-  printf 'url = "%s"\nheader = "X-Pilo-Signature: %s"\n' "$WEBHOOK_URL" "$signature"
+  printf 'url = "%s"\nheader = "X-Pilo-Signature: %s"\n' "$(esc "$WEBHOOK_URL")" "$signature"
 else
-  printf 'url = "%s"\n' "$WEBHOOK_URL"
+  printf 'url = "%s"\n' "$(esc "$WEBHOOK_URL")"
 fi | curl --silent --show-error --fail --max-time "$timeout" \
   --request POST --header 'Content-Type: application/json' --header 'User-Agent: Pilo-Webhook/1' \
   --data-binary "$body" --output /dev/null --config -

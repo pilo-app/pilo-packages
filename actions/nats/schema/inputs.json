@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "NATS_USER": {
+      "type": "string",
+      "title": "User",
+      "default": "pilo",
+      "description": "The user clients connect as."
+    },
+    "NATS_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 4222,
+      "description": "The Host port NATS is published on."
+    },
+    "NATS_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

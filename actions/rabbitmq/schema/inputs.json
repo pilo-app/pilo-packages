@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "RABBITMQ_DEFAULT_USER": {
+      "type": "string",
+      "title": "User",
+      "default": "pilo",
+      "description": "Created on first start with the administrator tag."
+    },
+    "RABBITMQ_AMQP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 5672,
+      "description": "The Host port AMQP is published on."
+    },
+    "RABBITMQ_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "RABBITMQ_MANAGEMENT_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 15672,
+      "description": "The Host port the management UI is published on."
+    },
+    "RABBITMQ_MANAGEMENT_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps the management UI on the Host."
+    }
+  },
+  "additionalProperties": false
+}
