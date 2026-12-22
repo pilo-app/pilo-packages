@@ -30,7 +30,7 @@ scripts/                      lifecycle and operator scripts
 - Declare the least access: `permissions` lists network, mounts, `privileged` and `hostAdmin`, and a package that asks for
   more than it needs does not merge.
 - A Template pins the exact Actions it uses (`name@version` and digest).
-- Publishing is done by CI with the `@pilo` publisher key after merge, never from a laptop.
+- Publishing is done by CI with the `@pilo` publisher key after merge, never from a laptop. See [PUBLISHING.md](PUBLISHING.md).
 
 ## Packages
 

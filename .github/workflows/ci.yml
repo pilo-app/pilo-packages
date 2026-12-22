@@ -1,0 +1,48 @@
+name: packages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # pilo-pkg lives in the Pilo repository until the pilo CLI carries it.
+      - uses: actions/checkout@v4
+        with:
+          repository: pilo-app/pilo
+          token: ${{ secrets.PILO_REPO_TOKEN }}
+          path: .pilo
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .pilo/packages/pkgformat/go.mod
+          cache-dependency-path: .pilo/packages/pkgformat/go.sum
+      - run: cd .pilo/packages/pkgformat && go build -o "$GITHUB_WORKSPACE/pilo-pkg" ./cmd/pilo-pkg
+      - run: scripts/check.sh ./pilo-pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilo-pkg
+          path: pilo-pkg
+
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Holds the publisher token and the signing key; add required reviewers to this environment.
+    environment: publish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pilo-pkg
+      - run: chmod +x pilo-pkg && scripts/publish.sh ./pilo-pkg
+        env:
+          HUB_URL: ${{ vars.HUB_URL }}
+          PILO_PUBLISH_TOKEN: ${{ secrets.PILO_PUBLISH_TOKEN }}
+          PILO_SIGNING_KEY: ${{ secrets.PILO_SIGNING_KEY }}
