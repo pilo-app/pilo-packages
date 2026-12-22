@@ -2,9 +2,9 @@
 
 141 packages are on the list.
 
-Everything here is **planned**: no package has been written or published yet. Order: databases and proxies first, then channels, then Templates.
+Four packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
-Statuses: `planned`, `in progress`, `published`.
+Statuses: `planned`, `written` (passes the Hub's publish checks and was run locally), `published`.
 
 ## Databases and caches (`actions/`)
 

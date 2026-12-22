@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "CADDY_DOMAIN": {
+      "type": "string",
+      "title": "Domain",
+      "description": "The name to serve. A public name gets a Let's Encrypt certificate; localhost or an internal name gets Caddy's own."
+    },
+    "CADDY_UPSTREAM": {
+      "type": "string",
+      "title": "Upstream",
+      "description": "Where to send requests, such as app:3000 or http://host.docker.internal:3000 for a service published on this Host."
+    },
+    "CADDY_HTTP_PORT": {
+      "type": "number",
+      "title": "HTTP port",
+      "default": 80,
+      "description": "Host port for HTTP. Port 80 must reach Caddy for a public certificate."
+    },
+    "CADDY_HTTPS_PORT": {
+      "type": "number",
+      "title": "HTTPS port",
+      "default": 443,
+      "description": "Host port for HTTPS."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "CADDY_DOMAIN",
+    "CADDY_UPSTREAM"
+  ]
+}

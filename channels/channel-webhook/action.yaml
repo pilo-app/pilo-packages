@@ -1,0 +1,26 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/channel-webhook"
+displayName: Webhook
+version: 1.0.0
+kind: channel
+description: Sends notifications as signed JSON POST requests to any HTTP endpoint.
+license: MIT
+homepage: https://pilo.dev
+categories: [notifications]
+tags: [webhook, http, notifications]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [curl]
+permissions:
+  network: egress
+  mounts: []
+  privileged: false
+  hostAdmin: false
+entrypoints:
+  send: scripts/send.sh
+operators:
+  send_test: scripts/operators/send-test.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

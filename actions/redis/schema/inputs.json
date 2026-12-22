@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "REDIS_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 6379,
+      "description": "The Host port Redis is published on."
+    },
+    "REDIS_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "REDIS_MAXMEMORY": {
+      "type": "string",
+      "title": "Memory limit",
+      "default": "0",
+      "description": "For example 256mb. 0 means no limit."
+    },
+    "REDIS_EVICTION": {
+      "type": "string",
+      "title": "Eviction policy",
+      "default": "noeviction",
+      "enum": [
+        "noeviction",
+        "allkeys-lru",
+        "allkeys-lfu",
+        "volatile-lru",
+        "volatile-ttl"
+      ],
+      "description": "What Redis drops when it reaches the memory limit. Use allkeys-lru for a cache."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/redis"
+displayName: Redis
+version: 7.4.1
+kind: service
+description: Redis 7 with append-only persistence, a required password and a readiness gate.
+license: MIT
+homepage: https://redis.io
+categories: [caches, databases]
+tags: [redis, cache, queue]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

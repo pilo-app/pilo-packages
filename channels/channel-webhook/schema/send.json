@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Notification",
+  "type": "object",
+  "required": [
+    "event_type",
+    "severity",
+    "title",
+    "body",
+    "occurred_at"
+  ],
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "description": "For example deploy.failed or node.unhealthy."
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "deep_link": {
+      "type": "string",
+      "description": "A URL into the Board for this event."
+    },
+    "resource_refs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dedupe_key": {
+      "type": "string"
+    },
+    "extras": {
+      "type": "object"
+    }
+  }
+}

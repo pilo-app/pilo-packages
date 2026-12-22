@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "POSTGRES_DB": {
+      "type": "string",
+      "title": "Database",
+      "default": "app",
+      "description": "Created on first start."
+    },
+    "POSTGRES_USER": {
+      "type": "string",
+      "title": "User",
+      "default": "postgres",
+      "description": "Created on first start."
+    },
+    "POSTGRES_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 5432,
+      "description": "The Host port PostgreSQL is published on."
+    },
+    "POSTGRES_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}
