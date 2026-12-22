@@ -1,9 +1,9 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/redis"
 displayName: Redis
-version: 7.4.1
+version: 8.8.6
 kind: service
-description: Redis 7 with append-only persistence, a required password and a readiness gate.
+description: Redis 8 with append-only persistence, a required password and a readiness gate.
 license: MIT
 homepage: https://redis.io
 categories: [caches, databases]

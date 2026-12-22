@@ -1,9 +1,9 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/postgres"
 displayName: PostgreSQL
-version: 16.4.0
+version: 19.0.0
 kind: service
-description: PostgreSQL 16 with a persistent volume, a readiness gate, and backup and restore operators.
+description: PostgreSQL 19 with a persistent volume, a readiness gate, and backup and restore operators.
 license: MIT
 homepage: https://www.postgresql.org
 categories: [databases]

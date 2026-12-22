@@ -1,7 +1,7 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/caddy"
 displayName: Caddy
-version: 2.8.4
+version: 2.11.9
 kind: service
 description: Caddy reverse proxy with automatic HTTPS for one domain and one upstream.
 license: MIT

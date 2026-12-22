@@ -1,0 +1,27 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/mongo"
+displayName: MongoDB
+version: 9.0.9
+kind: service
+description: MongoDB 9 with authentication, a persistent volume, and backup and restore operators.
+license: MIT
+homepage: https://www.mongodb.com
+categories: [databases]
+tags: [mongodb, mongo, nosql, database]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    backup: scripts/operators/backup.sh
+    restore: scripts/operators/restore.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

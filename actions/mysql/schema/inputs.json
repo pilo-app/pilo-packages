@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "MYSQL_DATABASE": {
+      "type": "string",
+      "title": "Database",
+      "default": "app",
+      "description": "Created on first start."
+    },
+    "MYSQL_USER": {
+      "type": "string",
+      "title": "Application user",
+      "default": "app",
+      "description": "Created on first start with all rights on the database."
+    },
+    "MYSQL_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 3306,
+      "description": "The Host port MySQL is published on."
+    },
+    "MYSQL_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/mariadb"
+displayName: MariaDB
+version: 12.3.4
+kind: service
+description: MariaDB 12.3 LTS with a persistent volume, an application database and user, and backup and restore operators.
+license: MIT
+homepage: https://mariadb.org
+categories: [databases]
+tags: [mariadb, mysql, sql, database]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    backup: scripts/operators/backup.sh
+    restore: scripts/operators/restore.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

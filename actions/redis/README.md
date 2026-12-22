@@ -1,6 +1,6 @@
 # Redis
 
-Redis 7 in a container. Data is written to an append-only file on a named volume, and a password is required.
+Redis 8 in a container. Data is written to an append-only file on a named volume, and a password is required.
 
 ## Use it
 
@@ -27,3 +27,6 @@ Redis keeps its data and refuses writes at the memory limit by default (`noevict
 ## Upgrade
 
 The image is pinned by digest. Removing the Node never deletes the data volume.
+
+Redis 8 is offered under the RSALv2, SSPLv1 and AGPLv3 licences. If you want a fully permissive licence, use
+`@pilo/valkey`, which speaks the same protocol.

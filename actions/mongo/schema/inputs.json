@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "MONGO_INITDB_ROOT_USERNAME": {
+      "type": "string",
+      "title": "Admin user",
+      "default": "root",
+      "description": "Created on first start."
+    },
+    "MONGO_INITDB_DATABASE": {
+      "type": "string",
+      "title": "Database",
+      "default": "app",
+      "description": "The database scripts and the connection URL start in."
+    },
+    "MONGO_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 27017,
+      "description": "The Host port MongoDB is published on."
+    },
+    "MONGO_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

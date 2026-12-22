@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/valkey"
+displayName: Valkey
+version: 9.2.2
+kind: service
+description: Valkey 9, the open-source Redis-compatible store, with append-only persistence, a required password and a readiness gate.
+license: MIT
+homepage: https://valkey.io
+categories: [caches, databases]
+tags: [valkey, redis, cache, queue]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "MEMCACHED_MEMORY_MB": {
+      "type": "number",
+      "title": "Memory (MB)",
+      "default": 64,
+      "description": "How much memory the cache may use for items."
+    },
+    "MEMCACHED_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 11211,
+      "description": "The Host port Memcached is published on."
+    },
+    "MEMCACHED_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

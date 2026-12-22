@@ -1,0 +1,12 @@
+services:
+  memcached:
+    image: memcached:1.6.47-alpine@sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32
+    restart: unless-stopped
+    command: ["memcached", "--memory-limit=${MEMCACHED_MEMORY_MB:-64}"]
+    ports:
+      - "${MEMCACHED_BIND:-127.0.0.1}:${MEMCACHED_PORT:-11211}:11211"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 11211"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
