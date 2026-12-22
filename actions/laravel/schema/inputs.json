@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "LARAVEL_IMAGE": {
+      "type": "string",
+      "title": "Image",
+      "description": "Your application image, pinned by digest (name@sha256:...). It must contain the code, its vendor directory and the chosen server."
+    },
+    "LARAVEL_RUNTIME": {
+      "type": "string",
+      "title": "Runtime",
+      "enum": [
+        "frankenphp",
+        "roadrunner",
+        "swoole",
+        "fpm"
+      ],
+      "default": "frankenphp",
+      "description": "frankenphp, roadrunner and swoole run Laravel Octane. fpm runs PHP-FPM behind Nginx."
+    },
+    "LARAVEL_APP_PATH": {
+      "type": "string",
+      "title": "Path in the image",
+      "default": "/var/www/html",
+      "description": "Where the application lives inside the image. Only used by the fpm runtime."
+    },
+    "APP_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "default": "http://localhost:8000",
+      "description": "The address people use, for links and signed URLs."
+    },
+    "APP_ENV": {
+      "type": "string",
+      "title": "Environment",
+      "default": "production",
+      "description": "APP_ENV."
+    },
+    "APP_DEBUG": {
+      "type": "string",
+      "title": "Debug",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "APP_DEBUG. Never true on a public site: it shows secrets in error pages."
+    },
+    "LARAVEL_ENV_FILE": {
+      "type": "string",
+      "title": "Environment file",
+      "description": "Absolute path of a file on the Host with KEY=value lines (database, cache, mail settings). Optional. Keep it mode 600."
+    },
+    "LARAVEL_WORKERS": {
+      "type": "string",
+      "title": "Octane workers",
+      "default": "auto",
+      "description": "How many Octane workers. auto uses one per CPU core."
+    },
+    "LARAVEL_MAX_REQUESTS": {
+      "type": "number",
+      "title": "Octane max requests",
+      "default": 500,
+      "description": "Restart a worker after this many requests, which limits memory leaks."
+    },
+    "LARAVEL_UPLOAD_LIMIT": {
+      "type": "string",
+      "title": "Upload limit",
+      "default": "32M",
+      "description": "Largest request body. Only used by the fpm runtime's Nginx."
+    },
+    "LARAVEL_MIGRATE": {
+      "type": "string",
+      "title": "Run migrations",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "Run php artisan migrate --force before every start."
+    },
+    "LARAVEL_QUEUE": {
+      "type": "string",
+      "title": "Queue worker",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "Also run a queue worker."
+    },
+    "LARAVEL_QUEUE_COMMAND": {
+      "type": "string",
+      "title": "Queue command",
+      "default": "php artisan queue:work --tries=3 --max-time=3600",
+      "description": "The command the queue worker runs."
+    },
+    "LARAVEL_SCHEDULER": {
+      "type": "string",
+      "title": "Scheduler",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "Also run php artisan schedule:work, which fires your scheduled tasks every minute."
+    },
+    "LARAVEL_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "LARAVEL_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 8000,
+      "description": "The Host port the application is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "LARAVEL_IMAGE"
+  ]
+}

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/cron"
+displayName: Cron
+version: 1.0.0
+kind: service
+description: "Runs scheduled commands from a crontab in a small container, with an optional work directory and environment file."
+license: MIT
+homepage: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html
+categories: [runtime, jobs]
+tags: [cron, schedule, crontab, jobs]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: [host-path]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

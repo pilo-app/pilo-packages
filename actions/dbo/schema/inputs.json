@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "DBO_PUBLIC_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "default": "http://localhost:9000",
+      "description": "The address people open DBO at, without a trailing slash. Use https:// behind a TLS proxy."
+    },
+    "DBO_ADMIN_EMAIL": {
+      "type": "string",
+      "title": "Administrator email",
+      "description": "The first administrator's email address."
+    },
+    "DBO_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "DBO_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 9000,
+      "description": "The Host port DBO Studio is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "DBO_ADMIN_EMAIL"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "APP_DIR": {
+      "type": "string",
+      "title": "Application directory",
+      "description": "Absolute path of your application on the Host. It is mounted read-only at /app."
+    },
+    "APP_COMMAND": {
+      "type": "string",
+      "title": "Command",
+      "default": "node server.js",
+      "description": "The command that starts the application, run in /app."
+    },
+    "APP_CONTAINER_PORT": {
+      "type": "number",
+      "title": "Container port",
+      "default": 3000,
+      "description": "The port the application listens on inside the container. It must listen on 0.0.0.0."
+    },
+    "APP_ENV_FILE": {
+      "type": "string",
+      "title": "Environment file",
+      "description": "Absolute path of a file on the Host with KEY=value lines passed to the application. Optional."
+    },
+    "APP_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "APP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 3000,
+      "description": "The Host port the application is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "APP_DIR"
+  ]
+}

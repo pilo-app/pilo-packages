@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/gitea-runner"
+displayName: Gitea Actions runner
+version: 0.6.1
+kind: service
+description: "Gitea Actions runner (act_runner) that registers itself with a Gitea instance and runs jobs in Docker containers."
+license: MIT
+homepage: https://docs.gitea.com/usage/actions/act-runner
+categories: [devtools, ci]
+tags: [gitea, actions, runner, ci]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: [volumes, docker-socket]
+  privileged: false
+  hostAdmin: true
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -1,0 +1,12 @@
+services:
+  worker:
+    image: ${WORKER_IMAGE:?WORKER_IMAGE is required}
+    restart: unless-stopped
+    command: ${WORKER_COMMAND:-}
+    env_file:
+      - path: ${WORKER_ENV_FILE:-/dev/null}
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      replicas: ${WORKER_REPLICAS:-1}

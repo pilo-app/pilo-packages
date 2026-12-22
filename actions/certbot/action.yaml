@@ -1,0 +1,27 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/certbot"
+displayName: Certbot
+version: 5.12.1
+kind: job
+description: "Gets and renews free TLS certificates from Let's Encrypt (or any ACME service) with Certbot, by HTTP or by Cloudflare DNS."
+license: MIT
+homepage: https://certbot.eff.org
+categories: [security, tls]
+tags: [certbot, letsencrypt, tls, acme, certificates]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: [host-path]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    renew: scripts/operators/renew.sh
+    list: scripts/operators/list.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

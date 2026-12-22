@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/bun-app"
+displayName: Bun app
+version: 1.5.0
+kind: service
+description: "Runs your Bun application from a directory on the Host in a pinned official runtime image."
+license: MIT
+homepage: https://bun.sh
+categories: [runtime]
+tags: [bun, javascript, typescript]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [host-path]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

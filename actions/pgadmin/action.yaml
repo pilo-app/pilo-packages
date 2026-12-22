@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/pgadmin"
+displayName: pgAdmin
+version: 9.20.0
+kind: service
+description: "pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account."
+license: MIT
+homepage: https://www.pgadmin.org
+categories: [database, admin]
+tags: [pgadmin, postgres, postgresql, sql]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

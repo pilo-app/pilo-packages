@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "FAIL2BAN_SSHD": {
+      "type": "string",
+      "title": "SSH jail",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "true",
+      "description": "Ban addresses that fail to sign in over SSH."
+    },
+    "FAIL2BAN_SSH_PORT": {
+      "type": "string",
+      "title": "SSH port",
+      "default": "ssh",
+      "description": "The SSH port or service name, for example 2222."
+    },
+    "FAIL2BAN_SSHD_LOG": {
+      "type": "string",
+      "title": "SSH log file",
+      "default": "/var/log/auth.log",
+      "description": "The SSH log, as seen under the log directory. Debian and Ubuntu use /var/log/auth.log; systems that only use journald need a log file first."
+    },
+    "FAIL2BAN_LOG_DIR": {
+      "type": "string",
+      "title": "Log directory",
+      "default": "/var/log",
+      "description": "The Host directory mounted read-only at /var/log."
+    },
+    "FAIL2BAN_BANTIME": {
+      "type": "string",
+      "title": "Ban time",
+      "default": "1h",
+      "description": "How long an address stays banned (s, m, h, d), or -1 for ever."
+    },
+    "FAIL2BAN_FINDTIME": {
+      "type": "string",
+      "title": "Window",
+      "default": "10m",
+      "description": "Failures inside this time count together."
+    },
+    "FAIL2BAN_MAXRETRY": {
+      "type": "number",
+      "title": "Failures",
+      "default": 5,
+      "description": "Failures inside the window before a ban."
+    },
+    "FAIL2BAN_IGNOREIP": {
+      "type": "string",
+      "title": "Never ban",
+      "default": "127.0.0.1/8 ::1",
+      "description": "Space separated addresses and networks that are never banned. Add your own address."
+    },
+    "FAIL2BAN_EXTRA_JAILS": {
+      "type": "string",
+      "title": "More jails",
+      "description": "Extra jail definitions in jail.local syntax, added after the SSH jail. Optional."
+    }
+  },
+  "additionalProperties": false
+}

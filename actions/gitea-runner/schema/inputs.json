@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "GITEA_INSTANCE_URL": {
+      "type": "string",
+      "title": "Gitea URL",
+      "description": "Where this runner reaches Gitea. Use http://host.docker.internal:3000 for Gitea on this Host."
+    },
+    "GITEA_RUNNER_NAME": {
+      "type": "string",
+      "title": "Runner name",
+      "default": "pilo-runner",
+      "description": "The name shown in Gitea."
+    },
+    "GITEA_RUNNER_LABELS": {
+      "type": "string",
+      "title": "Labels",
+      "default": "ubuntu-latest:docker://gitea/runner-images:ubuntu-latest,ubuntu-24.04:docker://gitea/runner-images:ubuntu-24.04",
+      "description": "Comma separated label:docker://image pairs that decide which images jobs run in."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "GITEA_INSTANCE_URL"
+  ]
+}

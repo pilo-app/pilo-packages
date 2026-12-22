@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "WORKER_IMAGE": {
+      "type": "string",
+      "title": "Image",
+      "description": "The image to run, pinned by digest (name@sha256:...)."
+    },
+    "WORKER_COMMAND": {
+      "type": "string",
+      "title": "Command",
+      "description": "The command to run instead of the image's default, for example php artisan queue:work. Leave empty to use the image's own."
+    },
+    "WORKER_REPLICAS": {
+      "type": "number",
+      "title": "Replicas",
+      "default": 1,
+      "description": "How many copies run."
+    },
+    "WORKER_ENV_FILE": {
+      "type": "string",
+      "title": "Environment file",
+      "description": "Absolute path of a file on the Host with KEY=value lines passed to the worker. Optional."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "WORKER_IMAGE"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "CERTBOT_DOMAINS": {
+      "type": "string",
+      "title": "Domains",
+      "description": "Comma separated domain names. The first one names the certificate. A wildcard (*.example.com) needs the dns-cloudflare challenge."
+    },
+    "CERTBOT_EMAIL": {
+      "type": "string",
+      "title": "Email",
+      "description": "The ACME account's contact address. Let's Encrypt no longer sends expiry emails, so watch renewals yourself."
+    },
+    "CERTBOT_DIR": {
+      "type": "string",
+      "title": "Certificate directory",
+      "description": "Absolute path of the Host directory that holds the certificates and the account (mounted at /etc/letsencrypt). Back it up."
+    },
+    "CERTBOT_CHALLENGE": {
+      "type": "string",
+      "title": "Challenge",
+      "enum": [
+        "standalone",
+        "webroot",
+        "dns-cloudflare"
+      ],
+      "default": "standalone",
+      "description": "standalone uses a temporary web server on the HTTP port; webroot writes into a directory your web server already serves; dns-cloudflare proves control through DNS."
+    },
+    "CERTBOT_HTTP_PORT": {
+      "type": "number",
+      "title": "HTTP port",
+      "default": 80,
+      "description": "The port the standalone challenge listens on. Let's Encrypt always calls port 80, so keep 80 unless a proxy forwards to another."
+    },
+    "CERTBOT_WEBROOT": {
+      "type": "string",
+      "title": "Web root",
+      "description": "The directory your web server serves at /.well-known/acme-challenge. Only for the webroot challenge."
+    },
+    "CERTBOT_STAGING": {
+      "type": "string",
+      "title": "Staging",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "true uses the Let's Encrypt test service: certificates are not trusted but limits are high. Try it first."
+    },
+    "CERTBOT_CA_BUNDLE": {
+      "type": "string",
+      "title": "CA bundle",
+      "description": "Path of a CA file, inside the certificate directory (for example /etc/letsencrypt/ca.pem), that signs the ACME server's own certificate. Only for a private ACME server."
+    },
+    "CERTBOT_SERVER": {
+      "type": "string",
+      "title": "ACME server",
+      "description": "An ACME directory URL for a service other than Let's Encrypt. Optional."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "CERTBOT_DOMAINS",
+    "CERTBOT_EMAIL",
+    "CERTBOT_DIR"
+  ]
+}

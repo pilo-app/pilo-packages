@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ZO_ROOT_USER_EMAIL": {
+      "type": "string",
+      "title": "Root email",
+      "description": "The email of the first (root) user."
+    },
+    "OPENOBSERVE_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "OPENOBSERVE_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 5080,
+      "description": "The Host port OpenObserve is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "ZO_ROOT_USER_EMAIL"
+  ]
+}

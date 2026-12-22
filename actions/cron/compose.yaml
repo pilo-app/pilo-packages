@@ -1,0 +1,19 @@
+services:
+  cron:
+    image: ${CRON_IMAGE:-alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e}
+    restart: unless-stopped
+    working_dir: /work
+    entrypoint: ["sh", "-c", "cp /crontab /etc/crontabs/root && chmod 600 /etc/crontabs/root && exec crond -f -l 8 -L /dev/stdout"]
+    env_file:
+      - path: ${CRON_ENV_FILE:-/dev/null}
+        required: false
+    volumes:
+      - ./crontab:/crontab:ro
+      - ${CRON_WORK_DIR:-./work}:/work
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep crond >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 40

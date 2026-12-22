@@ -1,0 +1,18 @@
+services:
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache@sha256:71ef851deb993e6afa458affe78990e7326cd5fdd5fae2d283121a0d5d26fc65
+    restart: unless-stopped
+    environment:
+      PMA_HOST: ${PMA_HOST:?PMA_HOST is required}
+      PMA_PORT: ${PMA_PORT:-3306}
+      PMA_ABSOLUTE_URI: ${PMA_ABSOLUTE_URI:-}
+      UPLOAD_LIMIT: ${PMA_UPLOAD_LIMIT:-64M}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${PMA_BIND:-127.0.0.1}:${PMA_HTTP_PORT:-8081}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/ || php -r 'exit(@file_get_contents(\"http://127.0.0.1/\")===false?1:0);'"]
+      interval: 5s
+      timeout: 3s
+      retries: 40

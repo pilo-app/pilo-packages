@@ -1,0 +1,22 @@
+services:
+  pgadmin:
+    image: dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?PGADMIN_DEFAULT_EMAIL is required}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?PGADMIN_DEFAULT_PASSWORD is required}
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${PGADMIN_BIND:-127.0.0.1}:${PGADMIN_HTTP_PORT:-5050}:80"
+    volumes:
+      - data:/var/lib/pgadmin
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/misc/ping | grep -q PING"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+volumes:
+  data:

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "PMA_HOST": {
+      "type": "string",
+      "title": "Database host",
+      "description": "The MySQL or MariaDB host name. Use host.docker.internal for a database published on this Host."
+    },
+    "PMA_PORT": {
+      "type": "number",
+      "title": "Database port",
+      "default": 3306,
+      "description": "The database port."
+    },
+    "PMA_UPLOAD_LIMIT": {
+      "type": "string",
+      "title": "Upload limit",
+      "default": "64M",
+      "description": "Largest SQL file accepted by the import page."
+    },
+    "PMA_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "PMA_HTTP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 8081,
+      "description": "The Host port phpMyAdmin is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "PMA_HOST"
+  ]
+}

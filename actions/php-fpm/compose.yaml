@@ -1,0 +1,16 @@
+services:
+  php:
+    image: ${PHP_IMAGE:-php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f}
+    restart: unless-stopped
+    ports:
+      - "${PHP_FPM_BIND:-127.0.0.1}:${PHP_FPM_PORT:-9000}:9000"
+    volumes:
+      - ${PHP_APP_DIR:?PHP_APP_DIR is required}:/var/www/html:ro
+      - ./pilo.ini:/usr/local/etc/php/conf.d/zz-pilo.ini:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9000"]
+      interval: 5s
+      timeout: 3s
+      retries: 40

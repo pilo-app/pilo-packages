@@ -1,8 +1,8 @@
 # Packages
 
-141 packages are on the list.
+146 packages are on the list.
 
-20 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
+35 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
 Statuses: `planned`, `written` (passes the Hub's publish checks and was run locally), `published`, `dropped`.
 
@@ -38,6 +38,9 @@ store that is maintained will take its place.
 | `@pilo/neo4j`         | Neo4j                                        | planned |
 | `@pilo/cassandra`     | Cassandra                                    | planned |
 | `@pilo/sqlite-volume` | SQLite file on a volume with backup          | planned |
+| `@pilo/dbo`           | DBO Studio database client                   | written |
+| `@pilo/phpmyadmin`    | phpMyAdmin                                   | written |
+| `@pilo/pgadmin`       | pgAdmin                                      | written |
 
 ## Proxies, web servers and networking
 
@@ -56,21 +59,21 @@ store that is maintained will take its place.
 
 ## Runtimes and apps
 
-| Package              | What                                         | Status  |
-| -------------------- | -------------------------------------------- | ------- |
-| `@pilo/http-service` | Generic container service with health checks | written |
-| `@pilo/node-app`     | Node.js app                                  | planned |
-| `@pilo/bun-app`      | Bun app                                      | planned |
-| `@pilo/python-app`   | Python app (gunicorn/uvicorn)                | planned |
-| `@pilo/go-app`       | Go binary service                            | planned |
-| `@pilo/php-fpm`      | PHP-FPM                                      | planned |
-| `@pilo/laravel`      | Laravel app                                  | planned |
-| `@pilo/rails`        | Ruby on Rails app                            | planned |
-| `@pilo/django`       | Django app                                   | planned |
-| `@pilo/spring-boot`  | Spring Boot app                              | planned |
-| `@pilo/dotnet-app`   | .NET app                                     | planned |
-| `@pilo/worker`       | Background worker                            | planned |
-| `@pilo/cron`         | Scheduled command                            | planned |
+| Package              | What                                                | Status  |
+| -------------------- | --------------------------------------------------- | ------- |
+| `@pilo/http-service` | Generic container service with health checks        | written |
+| `@pilo/node-app`     | Node.js app                                         | written |
+| `@pilo/bun-app`      | Bun app                                             | written |
+| `@pilo/python-app`   | Python app (gunicorn/uvicorn)                       | planned |
+| `@pilo/go-app`       | Go app, from source or a binary                     | written |
+| `@pilo/php-fpm`      | PHP-FPM                                             | written |
+| `@pilo/laravel`      | Laravel app (FrankenPHP, RoadRunner, Swoole or FPM) | written |
+| `@pilo/rails`        | Ruby on Rails app                                   | planned |
+| `@pilo/django`       | Django app                                          | planned |
+| `@pilo/spring-boot`  | Spring Boot app                                     | planned |
+| `@pilo/dotnet-app`   | .NET app                                            | planned |
+| `@pilo/worker`       | Background worker                                   | written |
+| `@pilo/cron`         | Scheduled command                                   | written |
 
 ## Messaging and storage
 
@@ -87,29 +90,30 @@ store that is maintained will take its place.
 
 ## Observability and operations
 
-| Package               | What                     | Status  |
-| --------------------- | ------------------------ | ------- |
-| `@pilo/grafana`       | Grafana                  | written |
-| `@pilo/prometheus`    | Prometheus               | written |
-| `@pilo/loki`          | Loki                     | planned |
-| `@pilo/promtail`      | Promtail                 | planned |
-| `@pilo/alertmanager`  | Alertmanager             | planned |
-| `@pilo/node-exporter` | Node exporter            | planned |
-| `@pilo/cadvisor`      | cAdvisor                 | planned |
-| `@pilo/uptime-kuma`   | Uptime Kuma              | written |
-| `@pilo/netdata`       | Netdata                  | planned |
-| `@pilo/tempo`         | Tempo                    | planned |
-| `@pilo/jaeger`        | Jaeger                   | planned |
-| `@pilo/kibana`        | Kibana                   | planned |
-| `@pilo/sentry`        | Sentry (self-hosted)     | planned |
-| `@pilo/portainer`     | Portainer                | planned |
-| `@pilo/watchtower`    | Watchtower image updates | planned |
+| Package               | What                                 | Status  |
+| --------------------- | ------------------------------------ | ------- |
+| `@pilo/grafana`       | Grafana                              | written |
+| `@pilo/prometheus`    | Prometheus                           | written |
+| `@pilo/loki`          | Loki                                 | planned |
+| `@pilo/promtail`      | Promtail                             | planned |
+| `@pilo/alertmanager`  | Alertmanager                         | planned |
+| `@pilo/node-exporter` | Node exporter                        | planned |
+| `@pilo/cadvisor`      | cAdvisor                             | planned |
+| `@pilo/uptime-kuma`   | Uptime Kuma                          | written |
+| `@pilo/netdata`       | Netdata                              | planned |
+| `@pilo/tempo`         | Tempo                                | planned |
+| `@pilo/jaeger`        | Jaeger                               | planned |
+| `@pilo/kibana`        | Kibana                               | planned |
+| `@pilo/sentry`        | Sentry (self-hosted)                 | planned |
+| `@pilo/portainer`     | Portainer                            | planned |
+| `@pilo/watchtower`    | Watchtower image updates             | planned |
+| `@pilo/openobserve`   | OpenObserve logs, metrics and traces | written |
 
 ## Developer and CI tools
 
 | Package                | What                   | Status  |
 | ---------------------- | ---------------------- | ------- |
-| `@pilo/gitea`          | Gitea                  | planned |
+| `@pilo/gitea`          | Gitea                  | written |
 | `@pilo/forgejo`        | Forgejo                | planned |
 | `@pilo/gitlab-runner`  | GitLab Runner          | planned |
 | `@pilo/github-runner`  | GitHub Actions runner  | planned |
@@ -124,6 +128,7 @@ store that is maintained will take its place.
 | `@pilo/ghost`          | Ghost                  | planned |
 | `@pilo/wordpress`      | WordPress              | planned |
 | `@pilo/grafana-oncall` | Grafana OnCall         | planned |
+| `@pilo/gitea-runner`   | Gitea Actions runner   | written |
 
 ## Security and identity
 
@@ -135,8 +140,8 @@ store that is maintained will take its place.
 | `@pilo/authelia`    | Authelia        | planned |
 | `@pilo/vaultwarden` | Vaultwarden     | planned |
 | `@pilo/crowdsec`    | CrowdSec        | planned |
-| `@pilo/fail2ban`    | fail2ban        | planned |
-| `@pilo/certbot`     | Certbot         | planned |
+| `@pilo/fail2ban`    | fail2ban        | written |
+| `@pilo/certbot`     | Certbot         | written |
 
 ## Jobs (`actions/`, kind `job`)
 

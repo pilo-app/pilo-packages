@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "GITEA_DOMAIN": {
+      "type": "string",
+      "title": "Domain",
+      "default": "localhost",
+      "description": "The host name people use to reach Gitea. Used in clone URLs."
+    },
+    "GITEA_ROOT_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "default": "http://localhost:3000/",
+      "description": "The full public URL, including a trailing slash. Use https:// behind a TLS proxy."
+    },
+    "GITEA_ADMIN_USER": {
+      "type": "string",
+      "title": "Administrator name",
+      "default": "gitea_admin",
+      "description": "Created on first deploy. The name admin is reserved by Gitea."
+    },
+    "GITEA_ADMIN_EMAIL": {
+      "type": "string",
+      "title": "Administrator email",
+      "description": "The administrator's email address."
+    },
+    "GITEA_DB_TYPE": {
+      "type": "string",
+      "title": "Database",
+      "enum": [
+        "sqlite3",
+        "postgres",
+        "mysql"
+      ],
+      "default": "sqlite3",
+      "description": "sqlite3 keeps everything in the volume. Use postgres or mysql for a team."
+    },
+    "GITEA_DB_HOST": {
+      "type": "string",
+      "title": "Database host",
+      "description": "host:port of the database. Only for postgres or mysql."
+    },
+    "GITEA_DB_NAME": {
+      "type": "string",
+      "title": "Database name",
+      "default": "gitea",
+      "description": "Only for postgres or mysql."
+    },
+    "GITEA_DB_USER": {
+      "type": "string",
+      "title": "Database user",
+      "default": "gitea",
+      "description": "Only for postgres or mysql."
+    },
+    "GITEA_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "GITEA_HTTP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 3000,
+      "description": "The Host port the web interface is published on."
+    },
+    "GITEA_SSH_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 2222,
+      "description": "The Host port Git over SSH is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "GITEA_ADMIN_EMAIL"
+  ]
+}

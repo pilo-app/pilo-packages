@@ -1,0 +1,11 @@
+services:
+  certbot:
+    image: ${CERTBOT_IMAGE:?CERTBOT_IMAGE is set by the deploy script}
+    profiles: [run]
+    environment:
+      REQUESTS_CA_BUNDLE: ${CERTBOT_CA_BUNDLE:-}
+    volumes:
+      - ${CERTBOT_DIR:?CERTBOT_DIR is required}:/etc/letsencrypt
+      - ${CERTBOT_WEBROOT:-./webroot}:/webroot
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

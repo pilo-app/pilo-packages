@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/phpmyadmin"
+displayName: phpMyAdmin
+version: 5.2.3
+kind: service
+description: "phpMyAdmin web client for a MySQL or MariaDB server. Users sign in with their database account."
+license: MIT
+homepage: https://www.phpmyadmin.net
+categories: [database, admin]
+tags: [phpmyadmin, mysql, mariadb, sql]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: []
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

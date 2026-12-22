@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/dbo"
+displayName: DBO Studio
+version: 2.0.1
+kind: service
+description: "DBO Studio web database client for PostgreSQL, MySQL, MongoDB, Redis and more, with local sign-in always on."
+license: MIT
+homepage: https://dbo-studio.com
+categories: [database, admin]
+tags: [dbo, database, sql, client, postgres, mysql, mongodb, redis]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

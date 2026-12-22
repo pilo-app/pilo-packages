@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "CRON_TABLE": {
+      "type": "string",
+      "title": "Crontab",
+      "description": "One job per line: five schedule fields, then the command. For example: */5 * * * * wget -q -O- https://example.com/ping"
+    },
+    "CRON_IMAGE": {
+      "type": "string",
+      "title": "Image",
+      "default": "alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
+      "description": "The image the jobs run in. It must be Alpine based (BusyBox crond). Pin it by digest."
+    },
+    "CRON_WORK_DIR": {
+      "type": "string",
+      "title": "Work directory",
+      "description": "Absolute path of a directory on the Host mounted at /work, where the jobs run. Optional."
+    },
+    "CRON_ENV_FILE": {
+      "type": "string",
+      "title": "Environment file",
+      "description": "Absolute path of a file on the Host with KEY=value lines available to the jobs. Optional."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "CRON_TABLE"
+  ]
+}

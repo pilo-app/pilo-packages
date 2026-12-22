@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/openobserve"
+displayName: OpenObserve
+version: 1.2.0
+kind: service
+description: "OpenObserve single-node logs, metrics and traces platform with a required root account and local disk storage."
+license: MIT
+homepage: https://openobserve.ai
+categories: [observability, logging]
+tags: [openobserve, logs, traces, metrics, otel]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/php-fpm"
+displayName: PHP-FPM
+version: 8.4.29
+kind: service
+description: "PHP 8.4 FastCGI process manager for your code, ready to sit behind Nginx or Caddy."
+license: MIT
+homepage: https://www.php.net/manual/en/install.fpm.php
+categories: [runtime, php]
+tags: [php, php-fpm, fastcgi, laravel]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [host-path]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

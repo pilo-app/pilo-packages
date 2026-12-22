@@ -1,0 +1,27 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/fail2ban"
+displayName: Fail2ban
+version: 1.1.1
+kind: host
+description: "Fail2ban 1.1 bans addresses that fail to sign in repeatedly, using the Host's firewall. Ships with an SSH jail."
+license: MIT
+homepage: https://github.com/fail2ban/fail2ban
+categories: [security]
+tags: [fail2ban, ssh, firewall, brute-force]
+os: [linux]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: host
+  mounts: [volumes, host-path]
+  privileged: false
+  hostAdmin: true
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    status: scripts/operators/status.sh
+    unban: scripts/operators/unban.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

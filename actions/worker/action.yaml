@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/worker"
+displayName: Worker
+version: 1.0.0
+kind: service
+description: "Runs a background worker or queue consumer from your image: no published port, optional replicas."
+license: MIT
+homepage: https://docs.docker.com/compose/
+categories: [runtime, jobs]
+tags: [worker, queue, background, consumer]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: []
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

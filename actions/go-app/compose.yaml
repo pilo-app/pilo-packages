@@ -1,0 +1,31 @@
+services:
+  app:
+    image: golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
+    restart: unless-stopped
+    user: "65534:65534"
+    working_dir: /app
+    command: ["sh", "-c", "exec $$APP_COMMAND"]
+    environment:
+      APP_COMMAND: ${APP_COMMAND:-go run .}
+      HOME: /tmp
+      GOCACHE: /tmp/gocache
+      GOFLAGS: -mod=mod
+      CGO_ENABLED: "0"
+    env_file:
+      - path: ${APP_ENV_FILE:-/dev/null}
+        required: false
+    read_only: true
+    tmpfs:
+      - /tmp:exec
+    volumes:
+      - ${APP_DIR:?APP_DIR is required}:/app:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:${APP_CONTAINER_PORT:-3000}"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 ${APP_CONTAINER_PORT:-3000}"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 60s

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/gitea"
+displayName: Gitea
+version: 28.5.0
+kind: service
+description: "Gitea 28 self-hosted Git service (rootless) with SQLite by default, SSH, Actions and a first administrator created for you."
+license: MIT
+homepage: https://about.gitea.com
+categories: [devtools, git]
+tags: [gitea, git, ci, forge]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

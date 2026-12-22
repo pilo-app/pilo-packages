@@ -1,0 +1,25 @@
+services:
+  dbo:
+    image: ghcr.io/dbo-studio/dbo/dbo:2.0.1@sha256:3d94185651e42b6626ea7a942872c2d926bb85339c9dcf39b76f345b02806897
+    restart: unless-stopped
+    environment:
+      APP_PORT: "9000"
+      APP_ENV: docker
+      APP_AUTH_MODE: local
+      APP_PUBLIC_URL: ${DBO_PUBLIC_URL:-http://localhost:9000}
+      APP_ALLOWED_ORIGINS: ${DBO_PUBLIC_URL:-http://localhost:9000}
+      APP_ADMIN_EMAIL: ${DBO_ADMIN_EMAIL:?DBO_ADMIN_EMAIL is required}
+      APP_ADMIN_PASSWORD: ${DBO_ADMIN_PASSWORD:?DBO_ADMIN_PASSWORD is required}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${DBO_BIND:-127.0.0.1}:${DBO_PORT:-9000}:9000"
+    volumes:
+      - data:/backend/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9000/api/auth/status >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+volumes:
+  data:

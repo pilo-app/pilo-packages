@@ -1,0 +1,29 @@
+services:
+  app:
+    image: oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645
+    restart: unless-stopped
+    user: "bun"
+    working_dir: /app
+    command: ["sh", "-c", "exec $$APP_COMMAND"]
+    environment:
+      APP_COMMAND: ${APP_COMMAND:-bun run server.ts}
+      HOME: /tmp
+      NODE_ENV: ${NODE_ENV:-production}
+    env_file:
+      - path: ${APP_ENV_FILE:-/dev/null}
+        required: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ${APP_DIR:?APP_DIR is required}:/app:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:${APP_CONTAINER_PORT:-3000}"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 ${APP_CONTAINER_PORT:-3000}"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 10s
