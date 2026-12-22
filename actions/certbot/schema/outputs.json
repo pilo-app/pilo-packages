@@ -3,13 +3,16 @@
   "type": "object",
   "properties": {
     "certificate": {
-      "type": "string"
+      "type": "string",
+      "description": "Path of the full certificate chain on the Host."
     },
     "key": {
-      "type": "string"
+      "type": "string",
+      "description": "Path of the private key on the Host."
     },
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "Name of the certificate."
     }
   },
   "additionalProperties": false

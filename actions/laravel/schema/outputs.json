@@ -3,10 +3,12 @@
   "type": "object",
   "properties": {
     "url": {
-      "type": "string"
+      "type": "string",
+      "description": "Address of the service."
     },
     "runtime": {
-      "type": "string"
+      "type": "string",
+      "description": "The runtime that serves the application."
     }
   },
   "additionalProperties": false

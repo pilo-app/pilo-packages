@@ -6,7 +6,7 @@ kind: service
 description: "Runs your Node.js application from a directory on the Host in a pinned official runtime image."
 license: MIT
 homepage: https://nodejs.org
-categories: [runtime]
+categories: [compute]
 tags: [node, nodejs, javascript]
 os: [linux, macos]
 arch: [amd64, arm64]

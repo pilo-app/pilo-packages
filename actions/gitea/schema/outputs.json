@@ -3,13 +3,16 @@
   "type": "object",
   "properties": {
     "url": {
-      "type": "string"
+      "type": "string",
+      "description": "Address of the service."
     },
     "ssh": {
-      "type": "string"
+      "type": "string",
+      "description": "Host and port for Git over SSH."
     },
     "admin": {
-      "type": "string"
+      "type": "string",
+      "description": "Name of the first administrator."
     }
   },
   "additionalProperties": false

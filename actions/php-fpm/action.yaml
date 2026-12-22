@@ -6,7 +6,7 @@ kind: service
 description: "PHP 8.4 FastCGI process manager for your code, ready to sit behind Nginx or Caddy."
 license: MIT
 homepage: https://www.php.net/manual/en/install.fpm.php
-categories: [runtime, php]
+categories: [compute, php]
 tags: [php, php-fpm, fastcgi, laravel]
 os: [linux, macos]
 arch: [amd64, arm64]

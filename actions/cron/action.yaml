@@ -6,7 +6,7 @@ kind: service
 description: "Runs scheduled commands from a crontab in a small container, with an optional work directory and environment file."
 license: MIT
 homepage: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html
-categories: [runtime, jobs]
+categories: [compute, jobs]
 tags: [cron, schedule, crontab, jobs]
 os: [linux, macos]
 arch: [amd64, arm64]

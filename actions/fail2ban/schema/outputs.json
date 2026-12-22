@@ -3,7 +3,8 @@
   "type": "object",
   "properties": {
     "jails": {
-      "type": "string"
+      "type": "string",
+      "description": "Active jails, separated by commas."
     }
   },
   "additionalProperties": false

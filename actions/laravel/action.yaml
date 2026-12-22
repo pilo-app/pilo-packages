@@ -6,7 +6,7 @@ kind: service
 description: "Runs your Laravel application as an image you built: Octane on FrankenPHP, RoadRunner or Swoole, or classic PHP-FPM behind Nginx, with optional queue worker, scheduler and migrations."
 license: MIT
 homepage: https://laravel.com
-categories: [runtime, php]
+categories: [compute, php]
 tags: [laravel, php, octane, frankenphp, roadrunner, swoole, php-fpm]
 os: [linux, macos]
 arch: [amd64, arm64]

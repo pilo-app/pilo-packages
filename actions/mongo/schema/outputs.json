@@ -3,19 +3,24 @@
   "type": "object",
   "properties": {
     "host": {
-      "type": "string"
+      "type": "string",
+      "description": "Address the service listens on."
     },
     "port": {
-      "type": "string"
+      "type": "string",
+      "description": "Host port the service is published on."
     },
     "database": {
-      "type": "string"
+      "type": "string",
+      "description": "Name of the database."
     },
     "user": {
-      "type": "string"
+      "type": "string",
+      "description": "Name to sign in with."
     },
     "auth_source": {
-      "type": "string"
+      "type": "string",
+      "description": "Database that holds the user, for the `authSource` option."
     }
   },
   "additionalProperties": false

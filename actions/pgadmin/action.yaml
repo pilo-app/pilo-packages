@@ -6,7 +6,7 @@ kind: service
 description: "pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account."
 license: MIT
 homepage: https://www.pgadmin.org
-categories: [database, admin]
+categories: [databases, admin]
 tags: [pgadmin, postgres, postgresql, sql]
 os: [linux, macos]
 arch: [amd64, arm64]

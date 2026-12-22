@@ -3,7 +3,8 @@
   "type": "object",
   "properties": {
     "replicas": {
-      "type": "string"
+      "type": "string",
+      "description": "Number of copies running."
     }
   },
   "additionalProperties": false

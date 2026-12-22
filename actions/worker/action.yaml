@@ -6,7 +6,7 @@ kind: service
 description: "Runs a background worker or queue consumer from your image: no published port, optional replicas."
 license: MIT
 homepage: https://docs.docker.com/compose/
-categories: [runtime, jobs]
+categories: [compute, jobs]
 tags: [worker, queue, background, consumer]
 os: [linux, macos]
 arch: [amd64, arm64]

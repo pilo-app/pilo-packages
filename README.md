@@ -1,37 +1,128 @@
 # Pilo packages
 
-The official packages of the Pilo Marketplace, published as `@pilo/<name>`. The Pilo app repository holds the package
-format, the registry and the tools; this repository holds only package sources.
+The official packages of the Pilo Marketplace: databases, proxies, app runtimes, monitoring, developer tools and
+notification channels that you place on a Pilo Board and apply to your own Hosts. They are published as `@pilo/<name>`.
 
-## Layout
+**[Open the wiki](docs/README.md)**: one page for each package, with every setting, secret, output and operator.
 
-```text
-actions/<name>/       Actions: services, databases, proxies, jobs, integrations
-channels/<name>/      Notification channels
-templates/<name>/     Stack and workflow Templates
-```
+> The packages are written and tested, but not published in the Marketplace yet. [PACKAGES.md](PACKAGES.md) shows what is
+> planned and where each one stands.
 
-Each package is the tree the package spec describes:
+## What every package gives you
 
-```text
-action.yaml | template.yaml   manifest (name: "@pilo/<name>")
-icon.svg                      required, a small plain SVG (16 KiB at most)
-README.md                     required: what it does, how to use it (8 KiB are shown in the Marketplace)
-schema/inputs.json            settings
-schema/secrets.json           secrets
-schema/outputs.json           values for other Nodes
-scripts/                      lifecycle and operator scripts
-```
+- **The upstream version, pinned.** A package has the version of the software it runs, and its images are pinned by
+  digest, so a Host always runs the same bytes. Your own apps bring their own image or code.
+- **Closed by default.** Services listen on `127.0.0.1` until you say otherwise; only the proxies are open, because that is
+  their job. A service that has a password does not start without one.
+- **Declared access.** The manifest says what the package needs: network, mounts, Docker or administrator rights.
+- **Data that survives.** Services keep their data in volumes, and removing a Node does not delete them.
+- **Documentation next to the code.** The wiki is built from the packages, and CI fails when it is out of date.
 
-## Rules
-
-- Names are lowercase `[a-z0-9-]`. A version is never reused; a fix is a new version.
-- Pin every image by digest. No credentials in the tree.
-- Declare the least access: `permissions` lists network, mounts, `privileged` and `hostAdmin`, and a package that asks for
-  more than it needs does not merge.
-- A Template pins the exact Actions it uses (`name@version` and digest).
-- Publishing is done by CI with the `@pilo` publisher key after merge, never from a laptop. See [PUBLISHING.md](PUBLISHING.md).
+New here? Read [Using a package](docs/guides/using-packages.md).
 
 ## Packages
 
-See [PACKAGES.md](PACKAGES.md) for the planned set and where each one stands.
+<!-- packages:start -->
+
+### Databases and caches
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/dbo/icon.svg" width="24" height="24" alt=""> | [DBO Studio](docs/dbo.md) | `2.0.1` | DBO Studio web database client for PostgreSQL, MySQL, MongoDB, Redis and more, with local sign-in always on. |
+| <img src="actions/mariadb/icon.svg" width="24" height="24" alt=""> | [MariaDB](docs/mariadb.md) | `12.3.4` | MariaDB 12.3 LTS with a persistent volume, an application database and user, and backup and restore operators. |
+| <img src="actions/memcached/icon.svg" width="24" height="24" alt=""> | [Memcached](docs/memcached.md) | `1.6.47` | Memcached, an in-memory key-value cache with a memory limit and a readiness gate. |
+| <img src="actions/mongo/icon.svg" width="24" height="24" alt=""> | [MongoDB](docs/mongo.md) | `9.0.9` | MongoDB 9 with authentication, a persistent volume, and backup and restore operators. |
+| <img src="actions/mysql/icon.svg" width="24" height="24" alt=""> | [MySQL](docs/mysql.md) | `9.7.4` | MySQL 9.7 LTS with a persistent volume, an application database and user, and backup and restore operators. |
+| <img src="actions/pgadmin/icon.svg" width="24" height="24" alt=""> | [pgAdmin](docs/pgadmin.md) | `9.20.0` | pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account. |
+| <img src="actions/phpmyadmin/icon.svg" width="24" height="24" alt=""> | [phpMyAdmin](docs/phpmyadmin.md) | `5.2.3` | phpMyAdmin web client for a MySQL or MariaDB server. Users sign in with their database account. |
+| <img src="actions/postgres/icon.svg" width="24" height="24" alt=""> | [PostgreSQL](docs/postgres.md) | `19.0.0` | PostgreSQL 19 with a persistent volume, a readiness gate, and backup and restore operators. |
+| <img src="actions/redis/icon.svg" width="24" height="24" alt=""> | [Redis](docs/redis.md) | `8.8.6` | Redis 8 with append-only persistence, a required password and a readiness gate. |
+| <img src="actions/valkey/icon.svg" width="24" height="24" alt=""> | [Valkey](docs/valkey.md) | `9.2.2` | Valkey 9, the open-source Redis-compatible store, with append-only persistence, a required password and a readiness gate. |
+
+### Web servers and proxies
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/caddy/icon.svg" width="24" height="24" alt=""> | [Caddy](docs/caddy.md) | `2.11.9` | Caddy reverse proxy with automatic HTTPS for one domain and one upstream. |
+| <img src="actions/nginx/icon.svg" width="24" height="24" alt=""> | [Nginx](docs/nginx.md) | `1.30.9` | Nginx reverse proxy for one site and one upstream, with WebSocket support and a readiness gate. |
+
+### Apps and runtimes
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/bun-app/icon.svg" width="24" height="24" alt=""> | [Bun app](docs/bun-app.md) | `1.5.0` | Runs your Bun application from a directory on the Host in a pinned official runtime image. |
+| <img src="actions/cron/icon.svg" width="24" height="24" alt=""> | [Cron](docs/cron.md) | `1.0.0` | Runs scheduled commands from a crontab in a small container, with an optional work directory and environment file. |
+| <img src="actions/go-app/icon.svg" width="24" height="24" alt=""> | [Go app](docs/go-app.md) | `1.27.5` | Runs your Go application from a directory on the Host in a pinned official runtime image. |
+| <img src="actions/http-service/icon.svg" width="24" height="24" alt=""> | [HTTP service](docs/http-service.md) | `1.0.0` | Runs any container image that serves HTTP, with a published port and a readiness gate. |
+| <img src="actions/laravel/icon.svg" width="24" height="24" alt=""> | [Laravel](docs/laravel.md) | `1.0.0` | Runs your Laravel application as an image you built: Octane on FrankenPHP, RoadRunner or Swoole, or classic PHP-FPM behind Nginx, with optional queue worker, scheduler and migrations. |
+| <img src="actions/node-app/icon.svg" width="24" height="24" alt=""> | [Node.js app](docs/node-app.md) | `26.15.1` | Runs your Node.js application from a directory on the Host in a pinned official runtime image. |
+| <img src="actions/php-fpm/icon.svg" width="24" height="24" alt=""> | [PHP-FPM](docs/php-fpm.md) | `8.4.29` | PHP 8.4 FastCGI process manager for your code, ready to sit behind Nginx or Caddy. |
+| <img src="actions/worker/icon.svg" width="24" height="24" alt=""> | [Worker](docs/worker.md) | `1.0.0` | Runs a background worker or queue consumer from your image: no published port, optional replicas. |
+
+### Messaging
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/nats/icon.svg" width="24" height="24" alt=""> | [NATS](docs/nats.md) | `2.15.4` | NATS server with JetStream persistence, a required password and a readiness gate. |
+| <img src="actions/rabbitmq/icon.svg" width="24" height="24" alt=""> | [RabbitMQ](docs/rabbitmq.md) | `4.4.2` | RabbitMQ 4 message broker with the management UI, a required password and a persistent volume. |
+
+### Observability
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/grafana/icon.svg" width="24" height="24" alt=""> | [Grafana](docs/grafana.md) | `13.4.1` | Grafana 13 with a required admin password, a persistent volume and an optional Prometheus data source. |
+| <img src="actions/openobserve/icon.svg" width="24" height="24" alt=""> | [OpenObserve](docs/openobserve.md) | `1.2.0` | OpenObserve single-node logs, metrics and traces platform with a required root account and local disk storage. |
+| <img src="actions/prometheus/icon.svg" width="24" height="24" alt=""> | [Prometheus](docs/prometheus.md) | `3.17.0` | Prometheus 3 with the targets you list, a retention period and a persistent volume. |
+| <img src="actions/uptime-kuma/icon.svg" width="24" height="24" alt=""> | [Uptime Kuma](docs/uptime-kuma.md) | `2.5.13` | Uptime Kuma 2, a self-hosted uptime monitor with a status page, on a persistent volume. |
+
+### Developer tools
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/gitea/icon.svg" width="24" height="24" alt=""> | [Gitea](docs/gitea.md) | `28.5.0` | Gitea 28 self-hosted Git service (rootless) with SQLite by default, SSH, Actions and a first administrator created for you. |
+| <img src="actions/gitea-runner/icon.svg" width="24" height="24" alt=""> | [Gitea Actions runner](docs/gitea-runner.md) | `0.6.1` | Gitea Actions runner (act_runner) that registers itself with a Gitea instance and runs jobs in Docker containers. |
+
+### Security
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="actions/certbot/icon.svg" width="24" height="24" alt=""> | [Certbot](docs/certbot.md) | `5.12.1` | Gets and renews free TLS certificates from Let's Encrypt (or any ACME service) with Certbot, by HTTP or by Cloudflare DNS. |
+| <img src="actions/fail2ban/icon.svg" width="24" height="24" alt=""> | [Fail2ban](docs/fail2ban.md) | `1.1.1` | Fail2ban 1.1 bans addresses that fail to sign in repeatedly, using the Host's firewall. Ships with an SSH jail. |
+
+### Notification channels
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="channels/channel-discord/icon.svg" width="24" height="24" alt=""> | [Discord](docs/channel-discord.md) | `1.0.0` | Posts notifications to a Discord channel through a webhook, as colour-coded embeds. |
+| <img src="channels/channel-email/icon.svg" width="24" height="24" alt=""> | [Email](docs/channel-email.md) | `1.0.0` | Sends notifications as email through any SMTP server. |
+| <img src="channels/channel-slack/icon.svg" width="24" height="24" alt=""> | [Slack](docs/channel-slack.md) | `1.0.0` | Posts notifications to a Slack channel through an incoming webhook. |
+| <img src="channels/channel-telegram/icon.svg" width="24" height="24" alt=""> | [Telegram](docs/channel-telegram.md) | `1.0.0` | Sends notifications to a Telegram chat, group or channel through a bot. |
+| <img src="channels/channel-webhook/icon.svg" width="24" height="24" alt=""> | [Webhook](docs/channel-webhook.md) | `1.0.0` | Sends notifications as signed JSON POST requests to any HTTP endpoint. |
+
+<!-- packages:end -->
+
+## Repository
+
+```text
+actions/<name>/      services, app runtimes, jobs and Host tools
+channels/<name>/     notification channels
+templates/<name>/    ready-made stacks and workflows (none yet)
+docs/                the wiki: generated pages, plus hand-written guides in docs/guides/
+scripts/             check.sh, docs.py and publish.sh
+```
+
+The Pilo application, the package format and the registry live in the Pilo repository. This one holds only package
+sources.
+
+## Contributing
+
+1. Read [Writing a package](docs/guides/writing-a-package.md).
+2. Change the package, and raise its `version` if that version was already published.
+3. Run the checks:
+
+   ```sh
+   scripts/docs.py                       # rebuild the wiki (needs Python 3 and PyYAML)
+   scripts/check.sh <path to pilo-pkg>   # manifest, schemas, scripts, Compose files and pinned images
+   ```
+
+4. Open a pull request. CI publishes after the merge; nobody publishes from a laptop. See [PUBLISHING.md](PUBLISHING.md).

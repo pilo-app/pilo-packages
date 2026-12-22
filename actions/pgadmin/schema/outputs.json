@@ -3,10 +3,12 @@
   "type": "object",
   "properties": {
     "url": {
-      "type": "string"
+      "type": "string",
+      "description": "Address of the service."
     },
     "user": {
-      "type": "string"
+      "type": "string",
+      "description": "Name to sign in with."
     }
   },
   "additionalProperties": false

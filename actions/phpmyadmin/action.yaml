@@ -6,7 +6,7 @@ kind: service
 description: "phpMyAdmin web client for a MySQL or MariaDB server. Users sign in with their database account."
 license: MIT
 homepage: https://www.phpmyadmin.net
-categories: [database, admin]
+categories: [databases, admin]
 tags: [phpmyadmin, mysql, mariadb, sql]
 os: [linux, macos]
 arch: [amd64, arm64]

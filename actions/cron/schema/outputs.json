@@ -3,7 +3,8 @@
   "type": "object",
   "properties": {
     "jobs": {
-      "type": "string"
+      "type": "string",
+      "description": "Number of active jobs in the crontab."
     }
   },
   "additionalProperties": false

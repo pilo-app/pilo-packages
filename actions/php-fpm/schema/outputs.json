@@ -3,7 +3,8 @@
   "type": "object",
   "properties": {
     "address": {
-      "type": "string"
+      "type": "string",
+      "description": "Host and port of the FastCGI endpoint."
     }
   },
   "additionalProperties": false

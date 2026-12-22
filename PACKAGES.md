@@ -4,6 +4,8 @@
 
 35 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
+Written packages have a page in the [wiki](docs/README.md).
+
 Statuses: `planned`, `written` (passes the Hub's publish checks and was run locally), `published`, `dropped`.
 
 ## How versions are chosen

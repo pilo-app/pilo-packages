@@ -3,19 +3,24 @@
   "type": "object",
   "properties": {
     "host": {
-      "type": "string"
+      "type": "string",
+      "description": "Address the service listens on."
     },
     "port": {
-      "type": "string"
+      "type": "string",
+      "description": "Host port the service is published on."
     },
     "management_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Address of the management page."
     },
     "user": {
-      "type": "string"
+      "type": "string",
+      "description": "Name to sign in with."
     },
     "vhost": {
-      "type": "string"
+      "type": "string",
+      "description": "The virtual host."
     }
   },
   "additionalProperties": false
