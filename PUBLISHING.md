@@ -10,6 +10,9 @@ Nobody publishes from a laptop.
 2. **publish** (only on `main`) runs `scripts/publish.sh`: it packs each package, signs it with the `@pilo` key and posts
    it to Hub. A version Hub already has is skipped, because releases are immutable. To ship a change, bump `version`.
 
+Until `PILO_REPO_TOKEN` is set (below), CI cannot build `pilo-pkg`: it checks everything except the manifests and schemas,
+warns, and does not publish. Without `HUB_URL` it checks everything and does not publish.
+
 Run the check yourself with `scripts/check.sh <path to pilo-pkg>`.
 
 ## One-time setup

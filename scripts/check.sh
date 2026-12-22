@@ -1,8 +1,8 @@
 #!/bin/sh
 # Checks every package: its manifest and schemas, the shell scripts, the Compose file and that images are pinned.
-# Usage: scripts/check.sh <pilo-pkg>
+# Usage: scripts/check.sh [pilo-pkg]   without pilo-pkg the manifests and schemas are not checked
 set -eu
-pilo_pkg="$1"
+pilo_pkg="${1:-}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 failed=0
 
@@ -10,7 +10,7 @@ for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/templates/*/; do
   [ -f "$dir/action.yaml" ] || [ -f "$dir/template.yaml" ] || continue
   name="$(basename "$dir")"
   echo "== $name"
-  if ! "$pilo_pkg" check "$dir"; then failed=1; continue; fi
+  if [ -n "$pilo_pkg" ] && ! "$pilo_pkg" check "$dir"; then failed=1; continue; fi
   manifest="$dir/action.yaml"; [ -f "$manifest" ] || manifest="$dir/template.yaml"
   if ! grep -q "^name: \"@pilo/$name\"$" "$manifest"; then
     echo "name must be \"@pilo/$name\" to match the directory"; failed=1
@@ -30,5 +30,6 @@ for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/templates/*/; do
   fi
 done
 
+[ -n "$pilo_pkg" ] || echo "manifests and schemas were not checked: no pilo-pkg given"
 [ "$failed" -eq 0 ] && echo "all packages pass"
 exit "$failed"

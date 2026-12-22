@@ -11,29 +11,43 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # Without the token the manifest check is skipped with a warning and nothing is published.
+      HAS_PILO: ${{ secrets.PILO_REPO_TOKEN != '' }}
+    outputs:
+      has_pilo: ${{ env.HAS_PILO }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet --break-system-packages pyyaml==6.0.3 && scripts/docs.py --check
       # pilo-pkg lives in the Pilo repository until the pilo CLI carries it.
       - uses: actions/checkout@v4
+        if: env.HAS_PILO == 'true'
         with:
           repository: pilo-app/pilo
           token: ${{ secrets.PILO_REPO_TOKEN }}
           path: .pilo
       - uses: actions/setup-go@v5
+        if: env.HAS_PILO == 'true'
         with:
           go-version-file: .pilo/packages/pkgformat/go.mod
           cache-dependency-path: .pilo/packages/pkgformat/go.sum
-      - run: cd .pilo/packages/pkgformat && go build -o "$GITHUB_WORKSPACE/pilo-pkg" ./cmd/pilo-pkg
-      - run: scripts/check.sh ./pilo-pkg
+      - if: env.HAS_PILO == 'true'
+        run: cd .pilo/packages/pkgformat && go build -o "$GITHUB_WORKSPACE/pilo-pkg" ./cmd/pilo-pkg
+      - if: env.HAS_PILO == 'true'
+        run: scripts/check.sh ./pilo-pkg
+      - if: env.HAS_PILO != 'true'
+        run: |
+          echo "::warning::PILO_REPO_TOKEN is not set, so manifests and schemas were not checked. See PUBLISHING.md."
+          scripts/check.sh
       - uses: actions/upload-artifact@v4
+        if: env.HAS_PILO == 'true'
         with:
           name: pilo-pkg
           path: pilo-pkg
 
   publish:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check.outputs.has_pilo == 'true'
     runs-on: ubuntu-latest
     # Holds the publisher token and the signing key; add required reviewers to this environment.
     environment: publish
@@ -42,7 +56,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: pilo-pkg
-      - run: chmod +x pilo-pkg && scripts/publish.sh ./pilo-pkg
+      - if: vars.HUB_URL == ''
+        run: echo "::warning::HUB_URL is not set, so nothing was published. See PUBLISHING.md."
+      - if: vars.HUB_URL != ''
+        run: chmod +x pilo-pkg && scripts/publish.sh ./pilo-pkg
         env:
           HUB_URL: ${{ vars.HUB_URL }}
           PILO_PUBLISH_TOKEN: ${{ secrets.PILO_PUBLISH_TOKEN }}
