@@ -1,8 +1,8 @@
 # Packages
 
-146 packages are on the list.
+147 packages are on the list.
 
-35 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
+36 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
 Written packages have a page in the [wiki](docs/README.md).
 
@@ -68,6 +68,7 @@ store that is maintained will take its place.
 | `@pilo/bun-app`      | Bun app                                             | written |
 | `@pilo/python-app`   | Python app (gunicorn/uvicorn)                       | planned |
 | `@pilo/go-app`       | Go app, from source or a binary                     | written |
+| `@pilo/laravel-go`   | Laravel for Go app with queue and scheduler         | written |
 | `@pilo/php-fpm`      | PHP-FPM                                             | written |
 | `@pilo/laravel`      | Laravel app (FrankenPHP, RoadRunner, Swoole or FPM) | written |
 | `@pilo/rails`        | Ruby on Rails app                                   | planned |

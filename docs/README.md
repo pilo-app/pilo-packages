@@ -2,7 +2,7 @@
 
 # Pilo packages wiki
 
-One page for each of the 35 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
+One page for each of the 36 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
 
 ## Guides
 
@@ -42,6 +42,7 @@ One page for each of the 35 official packages: how to use it, every setting, sec
 | <img src="../actions/go-app/icon.svg" width="24" height="24" alt=""> | [Go app](go-app.md) | `1.27.5` | Runs your Go application from a directory on the Host in a pinned official runtime image. |
 | <img src="../actions/http-service/icon.svg" width="24" height="24" alt=""> | [HTTP service](http-service.md) | `1.0.0` | Runs any container image that serves HTTP, with a published port and a readiness gate. |
 | <img src="../actions/laravel/icon.svg" width="24" height="24" alt=""> | [Laravel](laravel.md) | `1.0.0` | Runs your Laravel application as an image you built: Octane on FrankenPHP, RoadRunner or Swoole, or classic PHP-FPM behind Nginx, with optional queue worker, scheduler and migrations. |
+| <img src="../actions/laravel-go/icon.svg" width="24" height="24" alt=""> | [Laravel for Go](laravel-go.md) | `1.0.0` | Runs your Laravel for Go application as an image you built, with optional queue worker, scheduler and migrations. |
 | <img src="../actions/node-app/icon.svg" width="24" height="24" alt=""> | [Node.js app](node-app.md) | `26.15.1` | Runs your Node.js application from a directory on the Host in a pinned official runtime image. |
 | <img src="../actions/php-fpm/icon.svg" width="24" height="24" alt=""> | [PHP-FPM](php-fpm.md) | `8.4.29` | PHP 8.4 FastCGI process manager for your code, ready to sit behind Nginx or Caddy. |
 | <img src="../actions/worker/icon.svg" width="24" height="24" alt=""> | [Worker](worker.md) | `1.0.0` | Runs a background worker or queue consumer from your image: no published port, optional replicas. |

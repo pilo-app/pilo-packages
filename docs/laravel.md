@@ -122,4 +122,4 @@ The `artisan` operator runs one command in your image: set `ARTISAN_ARGS`, for e
 
 ## See also
 
-More in Apps and runtimes: [Bun app](bun-app.md) · [Cron](cron.md) · [Go app](go-app.md) · [HTTP service](http-service.md) · [Node.js app](node-app.md) · [PHP-FPM](php-fpm.md) · [Worker](worker.md)
+More in Apps and runtimes: [Bun app](bun-app.md) · [Cron](cron.md) · [Go app](go-app.md) · [HTTP service](http-service.md) · [Laravel for Go](laravel-go.md) · [Node.js app](node-app.md) · [PHP-FPM](php-fpm.md) · [Worker](worker.md)

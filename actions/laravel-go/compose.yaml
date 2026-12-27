@@ -1,0 +1,60 @@
+x-app: &app
+  image: ${LARAVEL_GO_IMAGE:?LARAVEL_GO_IMAGE is required}
+  restart: unless-stopped
+  environment:
+    APP_KEY: ${APP_KEY:?APP_KEY is required}
+    DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+    APP_ENV: ${APP_ENV:-production}
+    APP_DEBUG: ${APP_DEBUG:-false}
+    APP_URL: ${APP_URL:-http://localhost:8000}
+    LOG_CHANNEL: stderr
+  env_file:
+    - path: ${LARAVEL_GO_ENV_FILE:-/dev/null}
+      required: false
+  volumes:
+    - storage:/app/storage
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  web:
+    <<: *app
+    command: ["serve", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "${LARAVEL_GO_BIND:-127.0.0.1}:${LARAVEL_GO_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8000/up"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  queue:
+    <<: *app
+    profiles: [queue]
+    command: ["queue:work"]
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  scheduler:
+    <<: *app
+    profiles: [scheduler]
+    command: ["schedule:work"]
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  console:
+    <<: *app
+    profiles: [tools]
+    restart: "no"
+    command: ["list"]
+    healthcheck:
+      disable: true
+
+volumes:
+  storage:

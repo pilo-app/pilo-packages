@@ -1,0 +1,26 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/laravel-go"
+displayName: Laravel for Go
+version: 1.0.0
+kind: service
+description: "Runs your Laravel for Go application as an image you built, with optional queue worker, scheduler and migrations."
+license: MIT
+homepage: https://go.laravel.com
+categories: [compute]
+tags: [go, golang, laravel]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    console: scripts/operators/console.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

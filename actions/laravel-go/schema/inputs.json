@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "LARAVEL_GO_IMAGE": {
+      "type": "string",
+      "title": "Image",
+      "description": "Your application image, pinned by digest (name@sha256:...). Its entrypoint is the application binary."
+    },
+    "APP_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "default": "http://localhost:8000",
+      "description": "The address people use, for links and signed URLs."
+    },
+    "APP_ENV": {
+      "type": "string",
+      "title": "Environment",
+      "default": "production",
+      "description": "APP_ENV."
+    },
+    "APP_DEBUG": {
+      "type": "string",
+      "title": "Debug",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "APP_DEBUG. Never true on a public site: it shows secrets in error pages."
+    },
+    "LARAVEL_GO_ENV_FILE": {
+      "type": "string",
+      "title": "Environment file",
+      "description": "Absolute path of a file on the Host with KEY=value lines for the application's own settings. Optional. Keep it mode 600."
+    },
+    "LARAVEL_GO_MIGRATE": {
+      "type": "string",
+      "title": "Run migrations",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "Run migrate --force before every start."
+    },
+    "LARAVEL_GO_QUEUE": {
+      "type": "string",
+      "title": "Queue worker",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "Also run queue:work."
+    },
+    "LARAVEL_GO_SCHEDULER": {
+      "type": "string",
+      "title": "Scheduler",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "default": "false",
+      "description": "Also run schedule:work."
+    },
+    "LARAVEL_GO_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "LARAVEL_GO_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 8000,
+      "description": "The Host port the application is published on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "LARAVEL_GO_IMAGE"
+  ]
+}
