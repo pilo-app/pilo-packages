@@ -14,9 +14,12 @@ There is no Rust based Octane server; the Octane servers Laravel supports are Fr
 ## Use it
 
 1. Build your image from your code and push it, then pin it by digest in `LARAVEL_IMAGE`. Example Dockerfiles are below.
-2. Set the secret `APP_KEY` (`php artisan key:generate --show`) and `APP_URL`.
+2. Set the secrets `APP_KEY` (`php artisan key:generate --show`) and `REDIS_URL`, and set `APP_URL`.
 3. Put database and cache settings in a file on the Host and point `LARAVEL_ENV_FILE` at it.
 4. Turn on `LARAVEL_MIGRATE`, `LARAVEL_QUEUE` and `LARAVEL_SCHEDULER` as needed. Apply, then open the `url` output.
+
+The queue and the cache are in Redis unless you change `QUEUE_CONNECTION` or `CACHE_STORE`. Add a `@pilo/redis` Node,
+put both in one Network, and set the secret `REDIS_URL` to `redis://:<password>@<the Redis Node's name>:6379`.
 
 ## Example images
 

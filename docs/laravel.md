@@ -31,9 +31,12 @@ There is no Rust based Octane server; the Octane servers Laravel supports are Fr
 ## Use it
 
 1. Build your image from your code and push it, then pin it by digest in `LARAVEL_IMAGE`. Example Dockerfiles are below.
-2. Set the secret `APP_KEY` (`php artisan key:generate --show`) and `APP_URL`.
+2. Set the secrets `APP_KEY` (`php artisan key:generate --show`) and `REDIS_URL`, and set `APP_URL`.
 3. Put database and cache settings in a file on the Host and point `LARAVEL_ENV_FILE` at it.
 4. Turn on `LARAVEL_MIGRATE`, `LARAVEL_QUEUE` and `LARAVEL_SCHEDULER` as needed. Apply, then open the `url` output.
+
+The queue and the cache are in Redis unless you change `QUEUE_CONNECTION` or `CACHE_STORE`. Add a `@pilo/redis` Node,
+put both in one Network, and set the secret `REDIS_URL` to `redis://:<password>@<the Redis Node's name>:6379`.
 
 ## Example images
 
@@ -80,12 +83,15 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 | `LARAVEL_SCHEDULER` | `false` | Also run php artisan schedule:work, which fires your scheduled tasks every minute. One of `true`, `false`. |
 | `LARAVEL_BIND` | `127.0.0.1` | 127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network. |
 | `LARAVEL_PORT` | `8000` | The Host port the application is published on. |
+| `QUEUE_CONNECTION` | `redis` | QUEUE_CONNECTION. It wins over the environment file. One of `redis`, `database`, `sync`. |
+| `CACHE_STORE` | `redis` | CACHE_STORE. It wins over the environment file. One of `redis`, `database`, `file`. |
 
 ### Secrets
 
 | Secret | Required | Meaning |
 | --- | --- | --- |
 | `APP_KEY` | yes | APP_KEY, for example from php artisan key:generate --show (base64:...). Changing it signs everyone out and breaks encrypted data. |
+| `REDIS_URL` | yes | redis://:password@host:6379. Holds the queue and the cache. On a shared Network the host is the Redis Node's name; otherwise it must be reachable from a container. |
 
 The `artisan` operator runs one command in your image: set `ARTISAN_ARGS`, for example `migrate:status`.
 

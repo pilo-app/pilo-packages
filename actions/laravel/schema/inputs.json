@@ -117,6 +117,28 @@
       "title": "Port",
       "default": 8000,
       "description": "The Host port the application is published on."
+    },
+    "QUEUE_CONNECTION": {
+      "type": "string",
+      "title": "Queue store",
+      "enum": [
+        "redis",
+        "database",
+        "sync"
+      ],
+      "default": "redis",
+      "description": "QUEUE_CONNECTION. It wins over the environment file."
+    },
+    "CACHE_STORE": {
+      "type": "string",
+      "title": "Cache store",
+      "enum": [
+        "redis",
+        "database",
+        "file"
+      ],
+      "default": "redis",
+      "description": "CACHE_STORE. It wins over the environment file."
     }
   },
   "additionalProperties": false,

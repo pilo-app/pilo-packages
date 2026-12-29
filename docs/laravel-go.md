@@ -24,11 +24,14 @@ the `storage` directory.
 ## Use it
 
 1. Build your image and pin it in `LARAVEL_GO_IMAGE`.
-2. Set the secrets `APP_KEY` and `DATABASE_URL`. A database on the same Host is reached through
+2. Set the secrets `APP_KEY`, `DATABASE_URL` and `REDIS_URL`. A database on the same Host is reached through
    `host.docker.internal`, so it has to listen on the Docker bridge address (usually `172.17.0.1`), not on `127.0.0.1`.
 3. Put the application's other settings in a file on the Host and point `LARAVEL_GO_ENV_FILE` at it.
 4. Turn on `LARAVEL_GO_MIGRATE`, `LARAVEL_GO_QUEUE` and `LARAVEL_GO_SCHEDULER` as needed. Apply, then open the `url`
    output.
+
+The queue and the cache are in Redis unless you change `QUEUE_CONNECTION` or `CACHE_STORE`. Add a `@pilo/redis` Node,
+put both in one Network, and set the secret `REDIS_URL` to `redis://:<password>@<the Redis Node's name>:6379`.
 
 ## What the image needs
 
@@ -77,6 +80,8 @@ The `console` operator runs one command of your application: set `CONSOLE_ARGS`,
 | `LARAVEL_GO_SCHEDULER` | `false` | Also run schedule:work. One of `true`, `false`. |
 | `LARAVEL_GO_BIND` | `127.0.0.1` | 127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network. |
 | `LARAVEL_GO_PORT` | `8000` | The Host port the application is published on. |
+| `QUEUE_CONNECTION` | `redis` | QUEUE_CONNECTION. It wins over the environment file. One of `redis`, `database`, `sync`. |
+| `CACHE_STORE` | `redis` | CACHE_STORE. It wins over the environment file. One of `redis`, `database`, `file`. |
 
 ### Secrets
 
@@ -84,6 +89,7 @@ The `console` operator runs one command of your application: set `CONSOLE_ARGS`,
 | --- | --- | --- |
 | `APP_KEY` | yes | APP_KEY, for example from the key:generate --show command. Changing it signs everyone out and breaks encrypted data. |
 | `DATABASE_URL` | yes | postgres://user:password@host:port/database?sslmode=disable. The address must be reachable from a container: host.docker.internal is the Host, not 127.0.0.1. |
+| `REDIS_URL` | yes | redis://:password@host:6379. Holds the queue and the cache. On a shared Network the host is the Redis Node's name; otherwise it must be reachable from a container. |
 
 ## Outputs
 

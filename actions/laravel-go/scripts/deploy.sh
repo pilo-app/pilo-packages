@@ -4,6 +4,7 @@ set -eu
 : "${LARAVEL_GO_IMAGE:?LARAVEL_GO_IMAGE is required}"
 : "${APP_KEY:?APP_KEY is required}"
 : "${DATABASE_URL:?DATABASE_URL is required}"
+: "${REDIS_URL:?REDIS_URL is required}"
 compose() { docker compose -p "$PILO_PROJECT" -f compose.yaml "$@"; }
 if [ "${LARAVEL_GO_MIGRATE:-false}" = "true" ]; then
   compose --profile tools run --rm -T --no-deps console migrate --force

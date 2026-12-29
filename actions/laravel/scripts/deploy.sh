@@ -3,6 +3,7 @@
 set -eu
 : "${LARAVEL_IMAGE:?LARAVEL_IMAGE is required}"
 : "${APP_KEY:?APP_KEY is required}"
+: "${REDIS_URL:?REDIS_URL is required}"
 runtime="${LARAVEL_RUNTIME:-frankenphp}"
 compose() { docker compose -p "$PILO_PROJECT" -f compose.yaml "$@"; }
 export LARAVEL_OCTANE_SERVER="$runtime"

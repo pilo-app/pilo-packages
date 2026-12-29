@@ -7,11 +7,14 @@ the `storage` directory.
 ## Use it
 
 1. Build your image and pin it in `LARAVEL_GO_IMAGE`.
-2. Set the secrets `APP_KEY` and `DATABASE_URL`. A database on the same Host is reached through
+2. Set the secrets `APP_KEY`, `DATABASE_URL` and `REDIS_URL`. A database on the same Host is reached through
    `host.docker.internal`, so it has to listen on the Docker bridge address (usually `172.17.0.1`), not on `127.0.0.1`.
 3. Put the application's other settings in a file on the Host and point `LARAVEL_GO_ENV_FILE` at it.
 4. Turn on `LARAVEL_GO_MIGRATE`, `LARAVEL_GO_QUEUE` and `LARAVEL_GO_SCHEDULER` as needed. Apply, then open the `url`
    output.
+
+The queue and the cache are in Redis unless you change `QUEUE_CONNECTION` or `CACHE_STORE`. Add a `@pilo/redis` Node,
+put both in one Network, and set the secret `REDIS_URL` to `redis://:<password>@<the Redis Node's name>:6379`.
 
 ## What the image needs
 
