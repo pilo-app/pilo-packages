@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet --break-system-packages pyyaml==6.0.3 && scripts/docs.py --check
-      # pilo-pkg lives in the Pilo repository until the pilo CLI carries it.
+      # The pilo command line is built from the Pilo repository.
       - uses: actions/checkout@v4
         if: env.HAS_PILO == 'true'
         with:
@@ -29,12 +29,12 @@ jobs:
       - uses: actions/setup-go@v5
         if: env.HAS_PILO == 'true'
         with:
-          go-version-file: .pilo/packages/pkgformat/go.mod
-          cache-dependency-path: .pilo/packages/pkgformat/go.sum
+          go-version-file: .pilo/apps/cli/go.mod
+          cache-dependency-path: .pilo/apps/cli/go.sum
       - if: env.HAS_PILO == 'true'
-        run: cd .pilo/packages/pkgformat && go build -o "$GITHUB_WORKSPACE/pilo-pkg" ./cmd/pilo-pkg
+        run: cd .pilo/apps/cli && go build -o "$GITHUB_WORKSPACE/pilo" ./cmd/pilo
       - if: env.HAS_PILO == 'true'
-        run: scripts/check.sh ./pilo-pkg
+        run: scripts/check.sh ./pilo
       - if: env.HAS_PILO != 'true'
         run: |
           echo "::warning::PILO_REPO_TOKEN is not set, so manifests and schemas were not checked. See PUBLISHING.md."
@@ -42,8 +42,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: env.HAS_PILO == 'true'
         with:
-          name: pilo-pkg
-          path: pilo-pkg
+          name: pilo
+          path: pilo
 
   publish:
     needs: check
@@ -55,11 +55,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: pilo-pkg
+          name: pilo
       - if: vars.HUB_URL == ''
         run: echo "::warning::HUB_URL is not set, so nothing was published. See PUBLISHING.md."
       - if: vars.HUB_URL != ''
-        run: chmod +x pilo-pkg && scripts/publish.sh ./pilo-pkg
+        run: chmod +x pilo && scripts/publish.sh ./pilo
         env:
           HUB_URL: ${{ vars.HUB_URL }}
           PILO_PUBLISH_TOKEN: ${{ secrets.PILO_PUBLISH_TOKEN }}

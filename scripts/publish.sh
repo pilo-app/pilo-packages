@@ -1,9 +1,9 @@
 #!/bin/sh
 # Publishes every package to Pilo Hub as @pilo. A version that is already published is skipped: releases are immutable.
-# Usage: scripts/publish.sh <pilo-pkg>
+# Usage: scripts/publish.sh <pilo>
 # Needs: HUB_URL, PILO_PUBLISH_TOKEN (a publisher token for @pilo), PILO_SIGNING_KEY (the key file's content), jq, curl.
 set -eu
-pilo_pkg="$1"
+pilo="$1"
 : "${HUB_URL:?HUB_URL is required}"
 : "${PILO_PUBLISH_TOKEN:?PILO_PUBLISH_TOKEN is required}"
 : "${PILO_SIGNING_KEY:?PILO_SIGNING_KEY is required}"
@@ -16,8 +16,8 @@ failed=0
 for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/templates/*/; do
   [ -f "$dir/action.yaml" ] || [ -f "$dir/template.yaml" ] || continue
   name="$(basename "$dir")"
-  "$pilo_pkg" pack "$dir" "$work/$name.tgz" > /dev/null
-  sig="$("$pilo_pkg" sign "$work/key" "$work/$name.tgz")"
+  "$pilo" pkg pack "$dir" "$work/$name.tgz" > /dev/null
+  sig="$("$pilo" pkg sign "$work/key" "$work/$name.tgz")"
   # The token goes in through a config on stdin, so it does not appear in the process list.
   status="$(printf 'header = "Authorization: Bearer %s"\n' "$PILO_PUBLISH_TOKEN" | curl --silent --show-error \
     --config - --output "$work/response" --write-out '%{http_code}' --request POST \

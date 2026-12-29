@@ -73,5 +73,5 @@ The comment on the second line of an operator script becomes its description in 
 3. Run `backup` and `restore` against real data if the package has them.
 4. Clean up by project name, with `docker compose -p <project> down -v`. Never use a name filter; it matches other
    containers too.
-5. Run `scripts/docs.py`, then `scripts/check.sh <path to pilo-pkg>`.
+5. Run `scripts/docs.py`, then `scripts/check.sh <path to pilo>`.
 6. Mark the package `written` in [PACKAGES.md](../../PACKAGES.md).

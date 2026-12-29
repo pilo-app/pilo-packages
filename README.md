@@ -123,7 +123,7 @@ sources.
 
    ```sh
    scripts/docs.py                       # rebuild the wiki (needs Python 3 and PyYAML)
-   scripts/check.sh <path to pilo-pkg>   # manifest, schemas, scripts, Compose files and pinned images
+   scripts/check.sh <path to pilo>       # manifest, schemas, scripts, Compose files and pinned images
    ```
 
 4. Open a pull request. CI publishes after the merge; nobody publishes from a laptop. See [PUBLISHING.md](PUBLISHING.md).
