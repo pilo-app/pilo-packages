@@ -126,4 +126,5 @@ sources.
    scripts/check.sh <path to pilo>       # manifest, schemas, scripts, Compose files and pinned images
    ```
 
-4. Open a pull request. CI publishes after the merge; nobody publishes from a laptop. See [PUBLISHING.md](PUBLISHING.md).
+4. Open a pull request. CI publishes after the merge. To try packages in a local Hub, see [PUBLISHING.md](PUBLISHING.md); icon sources are in
+   [ICONS.md](ICONS.md).

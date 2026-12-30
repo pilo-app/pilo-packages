@@ -17,7 +17,7 @@ a similar one, such as [`actions/redis`](../../actions/redis) for a service or
 | `schema/inputs.json` | The settings |
 | `schema/secrets.json` | The secrets |
 | `schema/outputs.json` | The outputs |
-| `icon.svg` | A plain SVG, 16 KiB at most |
+| `icon.svg` | The logo of the software (see [ICONS.md](../../ICONS.md)), an SVG of 16 KiB at most |
 | `README.md` | What it does and how to use it. The Marketplace shows the first 8 KiB |
 
 ## What the deploy script gets
