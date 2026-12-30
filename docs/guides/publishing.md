@@ -2,154 +2,166 @@
 
 # Publishing your own package
 
-This repository holds only the packages Pilo publishes itself. Yours live in your own repository and go to
-[pilo.app](https://pilo.app) from your machine or your CI, under your publisher name. You do not send a pull request here.
+This repository holds only the packages Pilo publishes itself. Yours live wherever you keep them, and go to the
+Marketplace from your computer or your CI, under your own name. You do not send a pull request here.
 
-You need Linux or macOS, and Docker to try your package before you publish it.
+You need Linux or macOS, and an account on [panel.pilo.app](https://panel.pilo.app).
 
 ## 1. Install the `pilo` command
 
 ```sh
 os=$(uname -s | tr A-Z a-z)
 arch=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
-curl -fL -o pilo "https://github.com/pilo-app/pilo-packages/releases/latest/download/pilo-$os-$arch"
+curl -fL -o pilo "https://panel.pilo.app/install/pilo-$os-$arch"
 chmod +x pilo
 sudo mv pilo /usr/local/bin/
-pilo version
+pilo login
 ```
+
+`pilo login` prints an address and a code. Open the address and approve if it shows the same code.
 
 ## 2. Create a publisher
 
-1. Sign up at <https://pilo.app/signup> and confirm your email address.
-2. Open <https://pilo.app/publishers> and press **New publisher**.
-3. Choose a handle. It is the first half of every package name: with the handle `acme` your packages are
-   `@acme/something`.
+The publisher is the first half of every package name: the publisher `acme` publishes `@acme/something`.
 
-A handle uses lowercase letters, digits and dashes. `pilo`, names starting with `pilo-` and a few others such as
-`official` or `support` are reserved. One account can own 10 publishers.
+In Pilo, open **Settings → Publisher** and choose **Publish in the Marketplace**. Only the Owner of the organization can
+do this, and only an Owner can publish.
 
-## 3. Make a signing key
+The ID has lowercase letters, digits and dashes, and cannot be changed later. Names that look like Pilo's own, such as
+`pilo-tools` or `official`, are taken.
 
-Every release is signed, so nobody else can publish as you.
+## 3. Start a package
 
 ```sh
-pilo pkg keygen ~/pilo-acme.key
+pilo pkg new service @acme/my-app my-app
 ```
 
-It prints a public key. On your publisher's page open **Signing keys**, press **Add signing key** and paste it.
+This writes a working package into the folder `my-app`: an nginx container with one setting for its port. Change
+`compose.yaml` to what you want to run, and `action.yaml` to say what it is. [Writing a package](writing-a-package.md)
+explains every file.
 
-The file is the private key. Keep a copy somewhere safe and never commit it. If you lose it, add a new key; if someone
-else gets it, revoke it on the same page.
+Instead of `service` you can start a `workflow-step`, a script that a workflow runs, or a `template`, several packages
+placed on a Board together.
 
-## 4. Get a publishing token
-
-On your publisher's page open **Publishing tokens** and press **Create publishing token**. It lasts 7, 30, 90 or 365
-days and is shown once. Only the publisher's owner sees this tab.
+After a change, check it:
 
 ```sh
-read -rs PILO_PUBLISH_TOKEN && export PILO_PUBLISH_TOKEN
-export PILO_HUB_URL=https://pilo.app
+pilo pkg check my-app
 ```
 
-Paste the token after the first line. This way it does not end up in your shell history.
+```
+ok @acme/my-app@0.1.0
+```
 
-## 5. Start a package
+If you would rather begin with a repository that also publishes from GitHub Actions, use
+[pilo-package-template](https://github.com/pilo-app/pilo-package-template).
 
-The quickest way to a working repository is
-[pilo-package-template](https://github.com/pilo-app/pilo-package-template): press **Use this template**, then replace
-`your-name` with your handle.
-
-To start from nothing instead:
+## 4. Try it
 
 ```sh
-pilo pkg scaffold service @acme/my-app ./my-app
+pilo pkg dev my-app
 ```
 
-The kind is `service` (containers), `template` (several packages placed on a Board together) or `workflow-step` (a
-script a workflow runs). A scaffolded service passes the checks but is not finished: pin its image by digest and write
-its deploy script. [Writing a package](writing-a-package.md) explains every file.
+The package is now in the Marketplace of one of your projects, and nobody outside that project sees it. Open the address
+the command prints, add the package to the Board, place it on a Host and apply it, as your users will.
 
-To find the digest of an image:
+Change something and run `pilo pkg dev my-app` again. The Nodes that use the package are offered the new version.
+
+If you have more than one project, say which: `pilo pkg dev my-app acme/platform/shop/development`. To take the package
+out again, run `pilo pkg dev my-app --stop`.
+
+Before you publish, pin each image by its digest, so that everyone gets the same one you tried:
 
 ```sh
-docker buildx imagetools inspect nginx:1.30-alpine --format '{{.Manifest.Digest}}'
+docker buildx imagetools inspect nginx:1.29-alpine --format '{{.Manifest.Digest}}'
 ```
 
-## 6. Try it
+Write it behind the name in `compose.yaml`: `nginx:1.29-alpine@sha256:…`
 
-Run the deploy script the way a Host would:
+## 5. Publish it
 
 ```sh
-cd my-app
-PILO_PROJECT=try-my-app PILO_OUTPUT=$(mktemp) sh scripts/deploy.sh
-docker compose -p try-my-app down -v
+pilo pkg publish my-app
 ```
 
-Settings and secrets are environment variables, so put them in front of the command to try other values.
+```
+Published @acme/my-app@0.1.0. The Marketplace shows it within 10 minutes.
+```
 
-## 7. Check and publish
+Every release is signed. The first time, the command makes a key on your computer, registers it with your publisher and
+says where the file is. The key is never sent. On another computer, it makes another one. If a computer is lost, revoke
+its key under **Settings → Publisher → Signing keys**; the releases it signed can then no longer be installed, so publish
+them again under a new version.
+
+## 6. Release a new version
+
+A published version cannot be changed. Raise `version` in `action.yaml`, and publish again.
+
+If a release is bad, take it back:
 
 ```sh
-pilo pkg check ./my-app
-pilo pkg publish ~/pilo-acme.key ./my-app
+pilo pkg yank @acme/my-app@0.1.0 "Loses data on restart"
 ```
 
-```
-published @acme/my-app@0.1.0 sha256:…
-```
+Nobody new can install it. Where it already runs, it keeps running.
 
-Hub runs these checks on every upload:
-
-| Check | Fails when |
-| --- | --- |
-| Signature | the key is not registered for your publisher, or is revoked |
-| Manifest | `action.yaml` or `template.yaml` is wrong; `pilo pkg check` shows the same problems |
-| Secrets | the package contains a private key or an access token |
-| Images | never fails, but warns about an image that is not pinned by digest |
-| Dependencies | a pinned package is missing, not published, or has another digest |
-
-Releases and their checks are listed under **Releases** on your publisher's page.
-
-## 8. Release a new version
-
-A published version cannot be changed or deleted. Fix the package, raise `version` and publish again.
-
-To stop new installs of a bad release, use **Yank** next to it. People who already have it are warned.
-
-A Template pins the digest of each package it uses. After releasing a new version of one, update the Template's
-`dependencies` with the digest `pilo pkg pack <dir> out.tgz` prints, and release the Template too.
-
-## 9. Publish from GitHub Actions
-
-The template repository already has the
-[workflow](https://github.com/pilo-app/pilo-package-template/blob/main/.github/workflows/publish.yml). Add two secrets
-to your repository:
+A Template names the exact content of the packages it uses. After a new version of one of them, write its new digest into
+`template.yaml` and release the Template too:
 
 ```sh
-gh secret set PILO_PUBLISH_TOKEN
-gh secret set PILO_SIGNING_KEY < ~/pilo-acme.key
+pilo pkg digest my-app
 ```
 
-Every push to `main` then publishes the versions Hub does not have yet.
+## 7. Publish from GitHub Actions
+
+A CI has its own key and a token instead of your sign-in.
+
+1. Make a key. The command prints its public half.
+
+   ```sh
+   pilo pkg keygen ci.key
+   ```
+
+2. Under **Settings → Publisher**, add the public key to **Signing keys**, and create a token under **Publishing from
+   CI**. It is shown once, and works for 30 days, 90 days or a year.
+3. Give both to the repository, then keep `ci.key` somewhere safe or delete it. Do not commit it.
+
+   ```sh
+   gh secret set PILO_PUBLISH_TOKEN
+   gh secret set PILO_SIGNING_KEY < ci.key
+   ```
+
+4. Use the
+   [workflow of the template repository](https://github.com/pilo-app/pilo-package-template/blob/main/.github/workflows/publish.yml).
+   Each push to `main` publishes the versions that are not published yet.
+
+In another CI, the step is this:
+
+```sh
+PILO_HUB_URL=https://pilo.app PILO_PUBLISH_TOKEN=… pilo pkg publish ci.key my-app
+```
 
 ## Who can install it
 
-| Level | How you get it | Who can install |
+| Level | What it means | Who can install |
 | --- | --- | --- |
 | Community | Every new publisher | Organizations that allow community packages |
-| Verified | Pilo confirms who you are and reviews each release; write to support@pilo.app | Every organization |
+| Verified | We have confirmed who you are. Write to support@pilo.app | Every organization |
 | Official | Packages from Pilo | Every organization |
 
-For a community package, an Owner or Admin of the organization turns on **Allow community packages** in the
-organization's Marketplace settings, and can limit it to certain publishers. Tell your users this. A new release shows
-up in their Pilo within about ten minutes.
+A community package is refused until an Owner or Admin turns on **Allow community packages** under **Settings →
+Organization**, for all publishers or only for yours. Tell your users this.
 
-## Errors
+## Ask money for it
+
+Under **Settings → Publisher**, give the package a price in US dollars. It is paid once for each organization. What you
+have earned is on the same page, for the Owner only.
+
+## When it does not work
 
 | Message | What to do |
 | --- | --- |
-| `set PILO_HUB_URL and PILO_PUBLISH_TOKEN` | Export both, as in step 4 |
-| `The token is unknown, revoked or expired.` | Create a new token |
-| `The package's name is not in this publisher's namespace.` | The name must start with `@` and your handle |
-| `This version is already published.` | Raise `version` |
-| `The signing key ... is not registered for this publisher.` | Add the public key in step 3 |
+| `This version is already published.` | Raise `version` in the manifest |
+| `Pin images by digest` | A warning. The release is published, but see step 4 |
+| `the signing key of this computer was revoked` | Delete the key file the message names, and publish again to make a new one |
+| The package is not in your Marketplace | Wait 10 minutes, then check that your organization allows community packages |
