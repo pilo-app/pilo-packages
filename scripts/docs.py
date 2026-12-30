@@ -29,8 +29,9 @@ GROUPS = [
     ("Notification channels", {"notifications"}),
 ]
 GUIDES = [
+    ("Publishing your own package", "guides/publishing.md", "from a new account to a release people can install"),
     ("Using a package", "guides/using-packages.md", "settings, secrets, networking, data and upgrades"),
-    ("Writing a package", "guides/writing-a-package.md", "the files, the rules and how to test"),
+    ("Writing a package", "guides/writing-a-package.md", "the manifest, the files and the rules"),
 ]
 
 

@@ -3,6 +3,9 @@
 The official packages of the Pilo Marketplace: databases, proxies, app runtimes, monitoring, developer tools and
 notification channels that you place on a Pilo Board and apply to your own Hosts. They are published as `@pilo/<name>`.
 
+These are only the packages Pilo publishes itself. To publish your own from your own repository, read
+[Publishing your own package](docs/guides/publishing.md).
+
 **[Open the wiki](docs/README.md)**: one page for each package, with every setting, secret, output and operator.
 
 > The packages are written and tested, but not published in the Marketplace yet. [PACKAGES.md](PACKAGES.md) shows what is
@@ -139,3 +142,7 @@ sources.
 
 4. Open a pull request. CI publishes after the merge. To try packages in a local Hub, see [PUBLISHING.md](PUBLISHING.md); icon sources are in
    [ICONS.md](ICONS.md).
+
+## License
+
+[MIT](LICENSE). The logos belong to their owners; see [ICONS.md](ICONS.md).
