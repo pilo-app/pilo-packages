@@ -71,4 +71,4 @@ This package needs no secrets.
 
 ## See also
 
-More in Web servers and proxies: [Nginx](nginx.md)
+More in Web servers and proxies: [HAProxy](haproxy.md) · [Nginx](nginx.md) · [Traefik](traefik.md)

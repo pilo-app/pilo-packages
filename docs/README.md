@@ -2,7 +2,7 @@
 
 # Pilo packages wiki
 
-One page for each of the 36 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
+One page for each of the 47 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
 
 ## Guides
 
@@ -15,15 +15,24 @@ One page for each of the 36 official packages: how to use it, every setting, sec
 
 |  | Package | Version | What it is |
 | --- | --- | --- | --- |
+| <img src="../actions/cassandra/icon.svg" width="24" height="24" alt=""> | [Cassandra](cassandra.md) | `5.0.9` | Apache Cassandra 5 single node with password sign-in, a persistent volume and a readiness gate. |
+| <img src="../actions/clickhouse/icon.svg" width="24" height="24" alt=""> | [ClickHouse](clickhouse.md) | `26.8.61` | ClickHouse 26.8 LTS column database with a persistent volume, a required password and a readiness gate. |
 | <img src="../actions/dbo/icon.svg" width="24" height="24" alt=""> | [DBO Studio](dbo.md) | `2.0.1` | DBO Studio web database client for PostgreSQL, MySQL, MongoDB, Redis and more, with local sign-in always on. |
+| <img src="../actions/elasticsearch/icon.svg" width="24" height="24" alt=""> | [Elasticsearch](elasticsearch.md) | `9.6.0` | Elasticsearch single node with password sign-in, a persistent volume and a readiness gate. |
+| <img src="../actions/influxdb/icon.svg" width="24" height="24" alt=""> | [InfluxDB](influxdb.md) | `3.12.4` | InfluxDB 3 Core time-series database with a persistent volume, a required admin token and a readiness gate. |
 | <img src="../actions/mariadb/icon.svg" width="24" height="24" alt=""> | [MariaDB](mariadb.md) | `12.3.4` | MariaDB 12.3 LTS with a persistent volume, an application database and user, and backup and restore operators. |
+| <img src="../actions/meilisearch/icon.svg" width="24" height="24" alt=""> | [Meilisearch](meilisearch.md) | `1.60.2` | Meilisearch search engine with a persistent volume, a required master key and a readiness gate. |
 | <img src="../actions/memcached/icon.svg" width="24" height="24" alt=""> | [Memcached](memcached.md) | `1.6.47` | Memcached, an in-memory key-value cache with a memory limit and a readiness gate. |
 | <img src="../actions/mongo/icon.svg" width="24" height="24" alt=""> | [MongoDB](mongo.md) | `9.0.9` | MongoDB 9 with authentication, a persistent volume, and backup and restore operators. |
 | <img src="../actions/mysql/icon.svg" width="24" height="24" alt=""> | [MySQL](mysql.md) | `9.7.4` | MySQL 9.7 LTS with a persistent volume, an application database and user, and backup and restore operators. |
+| <img src="../actions/neo4j/icon.svg" width="24" height="24" alt=""> | [Neo4j](neo4j.md) | `2026.11.0` | Neo4j Community graph database with a persistent volume, a required password and a readiness gate. |
+| <img src="../actions/opensearch/icon.svg" width="24" height="24" alt=""> | [OpenSearch](opensearch.md) | `3.10.1` | OpenSearch single node with security on, a persistent volume and a readiness gate. |
 | <img src="../actions/pgadmin/icon.svg" width="24" height="24" alt=""> | [pgAdmin](pgadmin.md) | `9.20.0` | pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account. |
 | <img src="../actions/phpmyadmin/icon.svg" width="24" height="24" alt=""> | [phpMyAdmin](phpmyadmin.md) | `5.2.3` | phpMyAdmin web client for a MySQL or MariaDB server. Users sign in with their database account. |
 | <img src="../actions/postgres/icon.svg" width="24" height="24" alt=""> | [PostgreSQL](postgres.md) | `19.0.0` | PostgreSQL 19 with a persistent volume, a readiness gate, and backup and restore operators. |
 | <img src="../actions/redis/icon.svg" width="24" height="24" alt=""> | [Redis](redis.md) | `8.8.6` | Redis 8 with append-only persistence, a required password and a readiness gate. |
+| <img src="../actions/timescaledb/icon.svg" width="24" height="24" alt=""> | [TimescaleDB](timescaledb.md) | `2.32.3` | TimescaleDB 2.32 on PostgreSQL 18 with a persistent volume, a readiness gate, and backup and restore operators. |
+| <img src="../actions/typesense/icon.svg" width="24" height="24" alt=""> | [Typesense](typesense.md) | `30.2.0` | Typesense search engine with a persistent volume, a required API key and a readiness gate. |
 | <img src="../actions/valkey/icon.svg" width="24" height="24" alt=""> | [Valkey](valkey.md) | `9.2.2` | Valkey 9, the open-source Redis-compatible store, with append-only persistence, a required password and a readiness gate. |
 
 ### Web servers and proxies
@@ -31,7 +40,9 @@ One page for each of the 36 official packages: how to use it, every setting, sec
 |  | Package | Version | What it is |
 | --- | --- | --- | --- |
 | <img src="../actions/caddy/icon.svg" width="24" height="24" alt=""> | [Caddy](caddy.md) | `2.11.9` | Caddy reverse proxy with automatic HTTPS for one domain and one upstream. |
+| <img src="../actions/haproxy/icon.svg" width="24" height="24" alt=""> | [HAProxy](haproxy.md) | `3.4.11` | HAProxy 3.4 LTS HTTP load balancer for one or two upstream servers, with health checks. |
 | <img src="../actions/nginx/icon.svg" width="24" height="24" alt=""> | [Nginx](nginx.md) | `1.30.9` | Nginx reverse proxy for one site and one upstream, with WebSocket support and a readiness gate. |
+| <img src="../actions/traefik/icon.svg" width="24" height="24" alt=""> | [Traefik](traefik.md) | `3.8.3` | Traefik reverse proxy with automatic HTTPS for one domain and one upstream. |
 
 ### Apps and runtimes
 

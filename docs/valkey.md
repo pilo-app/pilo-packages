@@ -68,4 +68,4 @@ The image is pinned by digest. Removing the Node never deletes the data volume.
 
 ## See also
 
-More in Databases and caches: [DBO Studio](dbo.md) · [MariaDB](mariadb.md) · [Memcached](memcached.md) · [MongoDB](mongo.md) · [MySQL](mysql.md) · [pgAdmin](pgadmin.md) · [phpMyAdmin](phpmyadmin.md) · [PostgreSQL](postgres.md) · [Redis](redis.md)
+More in Databases and caches: [Cassandra](cassandra.md) · [ClickHouse](clickhouse.md) · [DBO Studio](dbo.md) · [Elasticsearch](elasticsearch.md) · [InfluxDB](influxdb.md) · [MariaDB](mariadb.md) · [Meilisearch](meilisearch.md) · [Memcached](memcached.md) · [MongoDB](mongo.md) · [MySQL](mysql.md) · [Neo4j](neo4j.md) · [OpenSearch](opensearch.md) · [pgAdmin](pgadmin.md) · [phpMyAdmin](phpmyadmin.md) · [PostgreSQL](postgres.md) · [Redis](redis.md) · [TimescaleDB](timescaledb.md) · [Typesense](typesense.md)

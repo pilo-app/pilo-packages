@@ -63,4 +63,4 @@ pgAdmin 4 in server mode. Saved server definitions and users live in a volume, s
 
 ## See also
 
-More in Databases and caches: [DBO Studio](dbo.md) · [MariaDB](mariadb.md) · [Memcached](memcached.md) · [MongoDB](mongo.md) · [MySQL](mysql.md) · [phpMyAdmin](phpmyadmin.md) · [PostgreSQL](postgres.md) · [Redis](redis.md) · [Valkey](valkey.md)
+More in Databases and caches: [Cassandra](cassandra.md) · [ClickHouse](clickhouse.md) · [DBO Studio](dbo.md) · [Elasticsearch](elasticsearch.md) · [InfluxDB](influxdb.md) · [MariaDB](mariadb.md) · [Meilisearch](meilisearch.md) · [Memcached](memcached.md) · [MongoDB](mongo.md) · [MySQL](mysql.md) · [Neo4j](neo4j.md) · [OpenSearch](opensearch.md) · [phpMyAdmin](phpmyadmin.md) · [PostgreSQL](postgres.md) · [Redis](redis.md) · [TimescaleDB](timescaledb.md) · [Typesense](typesense.md) · [Valkey](valkey.md)

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "INFLUXDB_PORT": {
+      "type": "number",
+      "title": "Port",
+      "description": "The Host port the service is published on.",
+      "default": 8181
+    },
+    "INFLUXDB_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network.",
+      "default": "127.0.0.1"
+    }
+  },
+  "additionalProperties": false
+}

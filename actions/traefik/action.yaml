@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/traefik"
+displayName: Traefik
+version: 3.8.3
+kind: service
+description: Traefik reverse proxy with automatic HTTPS for one domain and one upstream.
+license: MIT
+homepage: https://traefik.io
+categories: [networking, proxies]
+tags: [traefik, proxy, load-balancer]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

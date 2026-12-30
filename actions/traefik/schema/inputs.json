@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "TRAEFIK_DOMAIN": {
+      "type": "string",
+      "title": "Domain",
+      "description": "The name to serve, such as app.example.com."
+    },
+    "TRAEFIK_UPSTREAM": {
+      "type": "string",
+      "title": "Upstream",
+      "description": "Where to send requests, with the scheme: http://host.docker.internal:3000."
+    },
+    "TRAEFIK_EMAIL": {
+      "type": "string",
+      "title": "Email",
+      "description": "Given to Let's Encrypt for notices about the certificate. Optional."
+    },
+    "TRAEFIK_HTTP_PORT": {
+      "type": "number",
+      "title": "HTTP port",
+      "description": "The Host port for HTTP. Let's Encrypt needs 80.",
+      "default": 80
+    },
+    "TRAEFIK_HTTPS_PORT": {
+      "type": "number",
+      "title": "HTTPS port",
+      "description": "The Host port for HTTPS.",
+      "default": 443
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "TRAEFIK_DOMAIN",
+    "TRAEFIK_UPSTREAM"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ELASTICSEARCH_PORT": {
+      "type": "number",
+      "title": "Port",
+      "description": "The Host port the service is published on.",
+      "default": 9200
+    },
+    "ELASTICSEARCH_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network.",
+      "default": "127.0.0.1"
+    },
+    "ELASTICSEARCH_HEAP": {
+      "type": "string",
+      "title": "Java heap",
+      "description": "Memory for the Java heap, such as 1g. Keep it at half of what you can spare or less.",
+      "default": "1g"
+    }
+  },
+  "additionalProperties": false
+}

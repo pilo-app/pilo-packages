@@ -66,4 +66,4 @@ DBO Studio is a web client for PostgreSQL, MySQL, MongoDB, Redis, SQL Server, Cl
 
 ## See also
 
-More in Databases and caches: [MariaDB](mariadb.md) · [Memcached](memcached.md) · [MongoDB](mongo.md) · [MySQL](mysql.md) · [pgAdmin](pgadmin.md) · [phpMyAdmin](phpmyadmin.md) · [PostgreSQL](postgres.md) · [Redis](redis.md) · [Valkey](valkey.md)
+More in Databases and caches: [Cassandra](cassandra.md) · [ClickHouse](clickhouse.md) · [Elasticsearch](elasticsearch.md) · [InfluxDB](influxdb.md) · [MariaDB](mariadb.md) · [Meilisearch](meilisearch.md) · [Memcached](memcached.md) · [MongoDB](mongo.md) · [MySQL](mysql.md) · [Neo4j](neo4j.md) · [OpenSearch](opensearch.md) · [pgAdmin](pgadmin.md) · [phpMyAdmin](phpmyadmin.md) · [PostgreSQL](postgres.md) · [Redis](redis.md) · [TimescaleDB](timescaledb.md) · [Typesense](typesense.md) · [Valkey](valkey.md)

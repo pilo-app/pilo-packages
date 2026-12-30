@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "POSTGRES_PORT": {
+      "type": "number",
+      "title": "Port",
+      "description": "The Host port the service is published on.",
+      "default": 5432
+    },
+    "POSTGRES_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network.",
+      "default": "127.0.0.1"
+    },
+    "POSTGRES_USER": {
+      "type": "string",
+      "title": "User",
+      "description": "The superuser created on the first start.",
+      "default": "postgres"
+    },
+    "POSTGRES_DB": {
+      "type": "string",
+      "title": "Database",
+      "description": "The database created on the first start, with the extension enabled.",
+      "default": "app"
+    }
+  },
+  "additionalProperties": false
+}

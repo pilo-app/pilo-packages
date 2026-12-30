@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "CLICKHOUSE_PORT": {
+      "type": "number",
+      "title": "HTTP port",
+      "description": "The Host port the service is published on.",
+      "default": 8123
+    },
+    "CLICKHOUSE_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network.",
+      "default": "127.0.0.1"
+    },
+    "CLICKHOUSE_NATIVE_PORT": {
+      "type": "number",
+      "title": "Native port",
+      "description": "The Host port of the native TCP protocol.",
+      "default": 9000
+    },
+    "CLICKHOUSE_USER": {
+      "type": "string",
+      "title": "User",
+      "description": "The user created on the first start.",
+      "default": "app"
+    },
+    "CLICKHOUSE_DB": {
+      "type": "string",
+      "title": "Database",
+      "description": "The database created on the first start.",
+      "default": "app"
+    }
+  },
+  "additionalProperties": false
+}

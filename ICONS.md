@@ -16,6 +16,11 @@ does not cover them. Check each owner's brand rules before using a logo for anyt
 | openobserve | [openobserve/openobserve](https://github.com/openobserve/openobserve/blob/main/web/src/assets/images/common/openobserve_favicon.png) |
 | memcached, fail2ban | The project's GitHub organisation avatar |
 | bun-app, laravel, mariadb, mongo, mysql, php-fpm, postgres, rabbitmq | [Devicon](https://github.com/devicons/devicon) (laravel-go uses the Laravel logo) |
+| clickhouse, haproxy, meilisearch, opensearch | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
+| cassandra, elasticsearch, influxdb, neo4j | [Devicon](https://github.com/devicons/devicon) |
+| timescaledb | The project's GitHub organisation avatar |
+| traefik | [traefik/traefik](https://github.com/traefik/traefik/tree/master/webui/public/icons) |
+| typesense | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
 | caddy, go-app, grafana, nginx, node-app, pgadmin, phpmyadmin, redis, valkey, Discord, Slack, Telegram | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
 
 `cron`, `http-service`, `worker`, `channel-email` and `channel-webhook` are not one product, so they keep Pilo's own

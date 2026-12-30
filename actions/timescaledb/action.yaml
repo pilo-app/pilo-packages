@@ -1,0 +1,27 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/timescaledb"
+displayName: TimescaleDB
+version: 2.32.3
+kind: service
+description: TimescaleDB 2.32 on PostgreSQL 18 with a persistent volume, a readiness gate, and backup and restore operators.
+license: MIT
+homepage: https://www.tigerdata.com
+categories: [databases]
+tags: [timescaledb, postgres, sql, time-series]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    backup: scripts/operators/backup.sh
+    restore: scripts/operators/restore.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

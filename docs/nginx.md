@@ -74,4 +74,4 @@ line (1.31 at the time of writing) gets features first. The image is pinned by d
 
 ## See also
 
-More in Web servers and proxies: [Caddy](caddy.md)
+More in Web servers and proxies: [Caddy](caddy.md) · [HAProxy](haproxy.md) · [Traefik](traefik.md)

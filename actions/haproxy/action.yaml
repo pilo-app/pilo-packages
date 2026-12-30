@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/haproxy"
+displayName: HAProxy
+version: 3.4.11
+kind: service
+description: HAProxy 3.4 LTS HTTP load balancer for one or two upstream servers, with health checks.
+license: MIT
+homepage: https://www.haproxy.org
+categories: [networking, proxies]
+tags: [haproxy, proxy, load-balancer]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

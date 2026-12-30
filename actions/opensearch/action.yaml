@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/opensearch"
+displayName: OpenSearch
+version: 3.10.1
+kind: service
+description: OpenSearch single node with security on, a persistent volume and a readiness gate.
+license: MIT
+homepage: https://opensearch.org
+categories: [databases]
+tags: [opensearch, search, analytics]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

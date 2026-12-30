@@ -2,7 +2,7 @@
 
 147 packages are on the list.
 
-36 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
+47 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
 Written packages have a page in the [wiki](docs/README.md).
 
@@ -30,15 +30,15 @@ store that is maintained will take its place.
 | `@pilo/redis`         | Redis                                        | written |
 | `@pilo/valkey`        | Valkey                                       | written |
 | `@pilo/memcached`     | Memcached                                    | written |
-| `@pilo/clickhouse`    | ClickHouse                                   | planned |
-| `@pilo/influxdb`      | InfluxDB                                     | planned |
-| `@pilo/timescaledb`   | TimescaleDB                                  | planned |
-| `@pilo/elasticsearch` | Elasticsearch                                | planned |
-| `@pilo/opensearch`    | OpenSearch                                   | planned |
-| `@pilo/meilisearch`   | Meilisearch                                  | planned |
-| `@pilo/typesense`     | Typesense                                    | planned |
-| `@pilo/neo4j`         | Neo4j                                        | planned |
-| `@pilo/cassandra`     | Cassandra                                    | planned |
+| `@pilo/clickhouse`    | ClickHouse                                   | written |
+| `@pilo/influxdb`      | InfluxDB                                     | written |
+| `@pilo/timescaledb`   | TimescaleDB                                  | written |
+| `@pilo/elasticsearch` | Elasticsearch                                | written |
+| `@pilo/opensearch`    | OpenSearch                                   | written |
+| `@pilo/meilisearch`   | Meilisearch                                  | written |
+| `@pilo/typesense`     | Typesense                                    | written |
+| `@pilo/neo4j`         | Neo4j                                        | written |
+| `@pilo/cassandra`     | Cassandra                                    | written |
 | `@pilo/sqlite-volume` | SQLite file on a volume with backup          | planned |
 | `@pilo/dbo`           | DBO Studio database client                   | written |
 | `@pilo/phpmyadmin`    | phpMyAdmin                                   | written |
@@ -50,8 +50,8 @@ store that is maintained will take its place.
 | ------------------- | ---------------------------------------- | ------- |
 | `@pilo/caddy`       | Caddy reverse proxy with automatic HTTPS | written |
 | `@pilo/nginx`       | Nginx                                    | written |
-| `@pilo/traefik`     | Traefik                                  | planned |
-| `@pilo/haproxy`     | HAProxy                                  | planned |
+| `@pilo/traefik`     | Traefik                                  | written |
+| `@pilo/haproxy`     | HAProxy                                  | written |
 | `@pilo/static-site` | Static site publishing                   | planned |
 | `@pilo/cloudflared` | Cloudflare Tunnel                        | planned |
 | `@pilo/tailscale`   | Tailscale node                           | planned |

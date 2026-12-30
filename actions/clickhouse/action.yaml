@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/clickhouse"
+displayName: ClickHouse
+version: 26.8.61
+kind: service
+description: ClickHouse 26.8 LTS column database with a persistent volume, a required password and a readiness gate.
+license: MIT
+homepage: https://clickhouse.com
+categories: [databases]
+tags: [clickhouse, sql, analytics, olap]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

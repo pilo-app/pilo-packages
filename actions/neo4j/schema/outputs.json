@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "description": "Address of the service."
+    },
+    "bolt_url": {
+      "type": "string",
+      "description": "Address for drivers."
+    }
+  },
+  "additionalProperties": false
+}

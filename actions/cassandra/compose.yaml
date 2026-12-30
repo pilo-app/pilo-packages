@@ -1,0 +1,32 @@
+services:
+  cassandra:
+    image: cassandra:5.0.9@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
+    restart: unless-stopped
+    # The image has no switch for authentication, so it is turned on in cassandra.yaml before the server starts.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        sed -i -E 's/^authenticator:.*/authenticator: PasswordAuthenticator/; s/^authorizer:.*/authorizer: CassandraAuthorizer/' /etc/cassandra/cassandra.yaml
+        grep -qx 'authenticator: PasswordAuthenticator' /etc/cassandra/cassandra.yaml
+        grep -qx 'authorizer: CassandraAuthorizer' /etc/cassandra/cassandra.yaml
+        exec docker-entrypoint.sh cassandra -f
+    environment:
+      CASSANDRA_CLUSTER_NAME: ${CASSANDRA_CLUSTER_NAME:-pilo}
+      MAX_HEAP_SIZE: ${CASSANDRA_HEAP:-1G}
+      HEAP_NEWSIZE: ${CASSANDRA_HEAP_NEW:-200M}
+      CASSANDRA_USER: ${CASSANDRA_USER:-app}
+      CASSANDRA_PASSWORD: ${CASSANDRA_PASSWORD:?CASSANDRA_PASSWORD is required}
+    ports:
+      - "${CASSANDRA_BIND:-127.0.0.1}:${CASSANDRA_PORT:-9042}:9042"
+    volumes:
+      - data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "nodetool statusbinary | grep -q '^running'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+volumes:
+  data:

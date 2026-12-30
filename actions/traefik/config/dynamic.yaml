@@ -1,0 +1,14 @@
+# Traefik fills the environment values when it reads this file.
+http:
+  routers:
+    site:
+      rule: "Host(`{{ env "TRAEFIK_DOMAIN" }}`)"
+      entryPoints: [websecure]
+      service: upstream
+      tls:
+        certResolver: letsencrypt
+  services:
+    upstream:
+      loadBalancer:
+        servers:
+          - url: "{{ env "TRAEFIK_UPSTREAM" }}"

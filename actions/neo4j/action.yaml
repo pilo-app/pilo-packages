@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/neo4j"
+displayName: Neo4j
+version: 2026.11.0
+kind: service
+description: Neo4j Community graph database with a persistent volume, a required password and a readiness gate.
+license: MIT
+homepage: https://neo4j.com
+categories: [databases]
+tags: [neo4j, graph]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

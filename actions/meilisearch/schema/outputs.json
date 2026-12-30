@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "host": {
+      "type": "string",
+      "description": "Address the service listens on."
+    },
+    "port": {
+      "type": "string",
+      "description": "Host port the service is published on."
+    }
+  },
+  "additionalProperties": false
+}

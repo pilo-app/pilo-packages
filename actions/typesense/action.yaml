@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/typesense"
+displayName: Typesense
+version: 30.2.0
+kind: service
+description: Typesense search engine with a persistent volume, a required API key and a readiness gate.
+license: MIT
+homepage: https://typesense.org
+categories: [databases]
+tags: [typesense, search]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

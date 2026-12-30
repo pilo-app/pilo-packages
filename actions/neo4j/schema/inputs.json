@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "NEO4J_PORT": {
+      "type": "number",
+      "title": "Browser port",
+      "description": "The Host port the service is published on.",
+      "default": 7474
+    },
+    "NEO4J_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network.",
+      "default": "127.0.0.1"
+    },
+    "NEO4J_BOLT_PORT": {
+      "type": "number",
+      "title": "Bolt port",
+      "description": "The Host port drivers connect to.",
+      "default": 7687
+    }
+  },
+  "additionalProperties": false
+}

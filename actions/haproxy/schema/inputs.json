@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "HAPROXY_UPSTREAM": {
+      "type": "string",
+      "title": "Upstream",
+      "description": "A server as address:port, without a scheme: host.docker.internal:3000."
+    },
+    "HAPROXY_UPSTREAM_2": {
+      "type": "string",
+      "title": "Second upstream",
+      "description": "Another server to share the load with. Optional."
+    },
+    "HAPROXY_HTTP_PORT": {
+      "type": "number",
+      "title": "Port",
+      "description": "The Host port HTTP is published on.",
+      "default": 80
+    },
+    "HAPROXY_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "description": "0.0.0.0 serves the network; 127.0.0.1 keeps it on the Host.",
+      "default": "0.0.0.0"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "HAPROXY_UPSTREAM"
+  ]
+}

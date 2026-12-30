@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/cassandra"
+displayName: Cassandra
+version: 5.0.9
+kind: service
+description: Apache Cassandra 5 single node with password sign-in, a persistent volume and a readiness gate.
+license: MIT
+homepage: https://cassandra.apache.org
+categories: [databases]
+tags: [cassandra, nosql]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

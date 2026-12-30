@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/influxdb"
+displayName: InfluxDB
+version: 3.12.4
+kind: service
+description: InfluxDB 3 Core time-series database with a persistent volume, a required admin token and a readiness gate.
+license: MIT
+homepage: https://www.influxdata.com
+categories: [databases]
+tags: [influxdb, time-series, metrics]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json
