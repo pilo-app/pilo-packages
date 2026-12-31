@@ -122,8 +122,8 @@ A CI has its own key and a token instead of your sign-in.
    pilo pkg keygen ci.key
    ```
 
-2. Under **Settings → Publisher**, add the public key to **Signing keys**, and create a token under **Publishing from
-   CI**. It is shown once, and works for 30 days, 90 days or a year.
+2. Under **Settings → Publisher → Signing keys**, choose **Add…** and paste the public key. Create a token under
+   **Publishing from CI**. It is shown once, and works for 30 days, 90 days or a year.
 3. Give both to the repository, then keep `ci.key` somewhere safe or delete it. Do not commit it.
 
    ```sh

@@ -31,8 +31,8 @@ the right to change this repository's settings.
    pilo pkg keygen pilo-signing.key
    ```
 
-4. In Pilo, under **Settings → Publisher**, add the public key to **Signing keys** and create a token under **Publishing
-   from CI**. The token ends after a year at most: put the date in your calendar.
+4. In Pilo, under **Settings → Publisher → Signing keys**, choose **Add…** and paste the public key. Create a token under
+   **Publishing from CI**. The token ends after a year at most: put the date in your calendar.
 5. In this repository, make an environment called `publish`, with a required reviewer, and give it the key and the token:
 
    ```sh
@@ -62,6 +62,6 @@ the right to change this repository's settings.
 | Output | Cause |
 | --- | --- |
 | `HTTP 401` or `HTTP 403` | The token is wrong, has ended, was revoked, or belongs to another publisher |
-| `The signing key ... is not registered for this publisher.` | Add the public key of `PILO_SIGNING_KEY` to the publisher |
+| `The signing key ... is not registered for this publisher.` | Add the public key of `PILO_SIGNING_KEY` under **Signing keys** |
 | `published ... rejected` | A check failed. **Settings → Publisher** says which |
 | `already published` | The version exists. Raise `version` to ship a change |
