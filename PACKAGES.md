@@ -1,8 +1,8 @@
 # Packages
 
-147 packages are on the list.
+150 packages are on the list.
 
-47 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
+48 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
 
 Written packages have a page in the [wiki](docs/README.md).
 
@@ -135,16 +135,19 @@ store that is maintained will take its place.
 
 ## Security and identity
 
-| Package             | What            | Status  |
-| ------------------- | --------------- | ------- |
-| `@pilo/vault`       | HashiCorp Vault | planned |
-| `@pilo/keycloak`    | Keycloak        | planned |
-| `@pilo/authentik`   | authentik       | planned |
-| `@pilo/authelia`    | Authelia        | planned |
-| `@pilo/vaultwarden` | Vaultwarden     | planned |
-| `@pilo/crowdsec`    | CrowdSec        | planned |
-| `@pilo/fail2ban`    | fail2ban        | written |
-| `@pilo/certbot`     | Certbot         | written |
+| Package                     | What                     | Status  |
+| --------------------------- | ------------------------ | ------- |
+| `@pilo/vault`               | HashiCorp Vault          | planned |
+| `@pilo/openbao`             | OpenBao                  | written |
+| `@pilo/infisical`           | Infisical                | planned |
+| `@pilo/onepassword-connect` | 1Password Connect server | planned |
+| `@pilo/keycloak`            | Keycloak                 | planned |
+| `@pilo/authentik`           | authentik                | planned |
+| `@pilo/authelia`            | Authelia                 | planned |
+| `@pilo/vaultwarden`         | Vaultwarden              | planned |
+| `@pilo/crowdsec`            | CrowdSec                 | planned |
+| `@pilo/fail2ban`            | fail2ban                 | written |
+| `@pilo/certbot`             | Certbot                  | written |
 
 ## Jobs (`actions/`, kind `job`)
 

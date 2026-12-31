@@ -2,7 +2,7 @@
 
 # Pilo packages wiki
 
-One page for each of the 47 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
+One page for each of the 48 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
 
 ## Guides
 
@@ -28,7 +28,7 @@ One page for each of the 47 official packages: how to use it, every setting, sec
 | <img src="../actions/mysql/icon.svg" width="24" height="24" alt=""> | [MySQL](mysql.md) | `9.7.4` | MySQL 9.7 LTS with a persistent volume, an application database and user, and backup and restore operators. |
 | <img src="../actions/neo4j/icon.svg" width="24" height="24" alt=""> | [Neo4j](neo4j.md) | `2026.11.0` | Neo4j Community graph database with a persistent volume, a required password and a readiness gate. |
 | <img src="../actions/opensearch/icon.svg" width="24" height="24" alt=""> | [OpenSearch](opensearch.md) | `3.10.1` | OpenSearch single node with security on, a persistent volume and a readiness gate. |
-| <img src="../actions/pgadmin/icon.svg" width="24" height="24" alt=""> | [pgAdmin](pgadmin.md) | `9.20.0` | pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account. |
+| <img src="../actions/pgadmin/icon.svg" width="24" height="24" alt=""> | [pgAdmin](pgadmin.md) | `9.20.1` | pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account. |
 | <img src="../actions/phpmyadmin/icon.svg" width="24" height="24" alt=""> | [phpMyAdmin](phpmyadmin.md) | `5.2.3` | phpMyAdmin web client for a MySQL or MariaDB server. Users sign in with their database account. |
 | <img src="../actions/postgres/icon.svg" width="24" height="24" alt=""> | [PostgreSQL](postgres.md) | `19.0.0` | PostgreSQL 19 with a persistent volume, a readiness gate, and backup and restore operators. |
 | <img src="../actions/redis/icon.svg" width="24" height="24" alt=""> | [Redis](redis.md) | `8.8.6` | Redis 8 with append-only persistence, a required password and a readiness gate. |
@@ -88,6 +88,7 @@ One page for each of the 47 official packages: how to use it, every setting, sec
 | --- | --- | --- | --- |
 | <img src="../actions/certbot/icon.svg" width="24" height="24" alt=""> | [Certbot](certbot.md) | `5.12.1` | Gets and renews free TLS certificates from Let's Encrypt (or any ACME service) with Certbot, by HTTP or by Cloudflare DNS. |
 | <img src="../actions/fail2ban/icon.svg" width="24" height="24" alt=""> | [Fail2ban](fail2ban.md) | `1.1.1` | Fail2ban 1.1 bans addresses that fail to sign in repeatedly, using the Host's firewall. Ships with an SSH jail. |
+| <img src="../actions/openbao/icon.svg" width="24" height="24" alt=""> | [OpenBao](openbao.md) | `2.7.4` | OpenBao 2.7, a secret manager that sets itself up, unseals itself after a restart, and has backup and restore. |
 
 ### Notification channels
 

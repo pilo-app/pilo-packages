@@ -74,4 +74,4 @@ This package needs no secrets.
 
 ## See also
 
-More in Security: [Certbot](certbot.md)
+More in Security: [Certbot](certbot.md) · [OpenBao](openbao.md)

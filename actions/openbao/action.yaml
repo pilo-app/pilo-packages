@@ -1,0 +1,27 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/openbao"
+displayName: OpenBao
+version: 2.7.4
+kind: service
+description: OpenBao 2.7, a secret manager that sets itself up, unseals itself after a restart, and has backup and restore.
+license: MIT
+homepage: https://openbao.org
+categories: [security]
+tags: [openbao, vault, secrets]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    backup: scripts/operators/backup.sh
+    restore: scripts/operators/restore.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

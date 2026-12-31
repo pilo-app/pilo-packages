@@ -21,7 +21,7 @@ does not cover them. Check each owner's brand rules before using a logo for anyt
 | timescaledb | The project's GitHub organisation avatar |
 | traefik | [traefik/traefik](https://github.com/traefik/traefik/tree/master/webui/public/icons) |
 | typesense | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
-| caddy, go-app, grafana, nginx, node-app, pgadmin, phpmyadmin, redis, valkey, Discord, Slack, Telegram | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
+| caddy, go-app, grafana, nginx, node-app, openbao, pgadmin, phpmyadmin, redis, valkey, Discord, Slack, Telegram | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
 
 `cron`, `http-service`, `worker`, `channel-email` and `channel-webhook` are not one product, so they keep Pilo's own
 symbols.

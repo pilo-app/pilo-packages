@@ -6,7 +6,7 @@ pgAdmin 4 in server mode. Saved server definitions and users live in a volume, s
 
 1. Set `PGADMIN_DEFAULT_EMAIL` and the secret `PGADMIN_DEFAULT_PASSWORD`.
 2. Apply, then open the `url` output and sign in.
-3. Add a server. For PostgreSQL on this Host use `host.docker.internal` as the host name.
+3. Add a server, or press **Set up with AI** on the Node and Pilo's assistant adds your databases with you. By hand, put pgAdmin and the database on one Board network and use the database Node's name as the host name.
 
 ## Settings
 

@@ -79,4 +79,4 @@ Gets a TLS certificate from Let's Encrypt (or another ACME service) and writes i
 
 ## See also
 
-More in Security: [Fail2ban](fail2ban.md)
+More in Security: [Fail2ban](fail2ban.md) · [OpenBao](openbao.md)

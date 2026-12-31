@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "BAO_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 8200,
+      "description": "The Host port OpenBao is published on."
+    },
+    "BAO_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network, without TLS."
+    },
+    "BAO_URL": {
+      "type": "string",
+      "title": "Public address",
+      "description": "The address people and Pilo open, such as https://bao.example.com, when a proxy is in front of it."
+    },
+    "BAO_ADMIN_USER": {
+      "type": "string",
+      "title": "Administrator",
+      "default": "admin",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "The first user, created on the first start only."
+    }
+  },
+  "additionalProperties": false
+}

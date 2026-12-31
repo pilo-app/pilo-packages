@@ -1,7 +1,7 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/pgadmin"
 displayName: pgAdmin
-version: 9.20.0
+version: 9.20.1
 kind: service
 description: "pgAdmin 4 web client for PostgreSQL in server mode, with a required administrator account."
 license: MIT
