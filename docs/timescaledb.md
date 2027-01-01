@@ -9,7 +9,7 @@ TimescaleDB 2.32 on PostgreSQL 18 with a persistent volume, a readiness gate, an
 |  |  |
 | --- | --- |
 | Package | `@pilo/timescaledb` |
-| Version | `2.32.3` |
+| Version | `2.32.4` |
 | Kind | service |
 | Runs on | linux, macos (amd64, arm64) |
 | Host needs | `docker`, `compose` |

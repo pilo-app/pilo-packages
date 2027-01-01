@@ -9,7 +9,7 @@ MongoDB 9 with authentication, a persistent volume, and backup and restore opera
 |  |  |
 | --- | --- |
 | Package | `@pilo/mongo` |
-| Version | `9.0.9` |
+| Version | `9.0.10` |
 | Kind | service |
 | Runs on | linux, macos (amd64, arm64) |
 | Host needs | `docker`, `compose` |

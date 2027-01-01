@@ -2,6 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "POSTGRES_VERSION": {
+      "type": "string",
+      "title": "PostgreSQL version",
+      "enum": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "default": "19",
+      "description": "The major version. It cannot be changed once there is data."
+    },
     "POSTGRES_DB": {
       "type": "string",
       "title": "Database",

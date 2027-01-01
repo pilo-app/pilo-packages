@@ -1,9 +1,9 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/mysql"
 displayName: MySQL
-version: 9.7.4
+version: 9.7.6
 kind: service
-description: MySQL 9.7 LTS with a persistent volume, an application database and user, and backup and restore operators.
+description: MySQL 9.7 LTS, or 8.4 LTS if you choose, with a persistent volume, an application database and user, and backup and restore operators.
 license: MIT
 homepage: https://www.mysql.com
 categories: [databases]

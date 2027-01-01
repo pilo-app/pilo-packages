@@ -4,16 +4,16 @@
 
 # <img src="../actions/postgres/icon.svg" width="32" height="32" alt=""> PostgreSQL
 
-PostgreSQL 19 with a persistent volume, a readiness gate, and backup and restore operators.
+PostgreSQL 15 to 19, 19 unless you choose, with a persistent volume, a readiness gate, and backup and restore operators.
 
 |  |  |
 | --- | --- |
 | Package | `@pilo/postgres` |
-| Version | `19.0.0` |
+| Version | `19.0.2` |
 | Kind | service |
 | Runs on | linux, macos (amd64, arm64) |
 | Host needs | `docker`, `compose` |
-| Images | `postgres:19.0-alpine` |
+| Images | `-postgres:19.0-alpine`<br>`postgres:15-alpine`<br>`postgres:16-alpine`<br>`postgres:17-alpine`<br>`postgres:18-alpine`<br>`postgres:19.0-alpine` |
 | Project | <https://www.postgresql.org> |
 | Source | [`actions/postgres`](../actions/postgres) |
 
@@ -32,6 +32,7 @@ secret into the Node that needs it.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
+| `POSTGRES_VERSION` | `19` | The major version. It cannot be changed once there is data. One of `15`, `16`, `17`, `18`, `19`. |
 | `POSTGRES_DB` | `app` | Created on first start. |
 | `POSTGRES_USER` | `postgres` | Created on first start. |
 | `POSTGRES_PORT` | `5432` | The Host port PostgreSQL is published on. |
@@ -50,6 +51,11 @@ secret into the Node that needs it.
 
 - `backup` writes `BACKUP_DIR/<db>-<time>.sql.gz` (default `./backups`).
 - `restore` loads the file named by `BACKUP_FILE`.
+
+## Choosing a version
+
+`POSTGRES_VERSION` picks 15, 16, 17, 18 or 19. Choose it before the first deploy. A deploy that would point another
+major version at existing data is refused.
 
 ## Upgrade
 

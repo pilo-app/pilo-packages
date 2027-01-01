@@ -4,16 +4,16 @@
 
 # <img src="../actions/mysql/icon.svg" width="32" height="32" alt=""> MySQL
 
-MySQL 9.7 LTS with a persistent volume, an application database and user, and backup and restore operators.
+MySQL 9.7 LTS, or 8.4 LTS if you choose, with a persistent volume, an application database and user, and backup and restore operators.
 
 |  |  |
 | --- | --- |
 | Package | `@pilo/mysql` |
-| Version | `9.7.4` |
+| Version | `9.7.6` |
 | Kind | service |
 | Runs on | linux, macos (amd64, arm64) |
 | Host needs | `docker`, `compose` |
-| Images | `mysql:9.7.4` |
+| Images | `-mysql:9.7.4`<br>`mysql:8.4`<br>`mysql:9.7.4` |
 | Project | <https://www.mysql.com> |
 | Source | [`actions/mysql`](../actions/mysql) |
 
@@ -32,6 +32,7 @@ the Node that needs it. Applications should use the application user, not root.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
+| `MYSQL_VERSION` | `9.7` | The long-term support line. Data can move from 8.4 to 9.7, never back. One of `8.4`, `9.7`. |
 | `MYSQL_DATABASE` | `app` | Created on first start. |
 | `MYSQL_USER` | `app` | Created on first start with all rights on the database. |
 | `MYSQL_PORT` | `3306` | The Host port MySQL is published on. |
@@ -59,6 +60,11 @@ ships an Innovation release every quarter (26.10 at the time of writing); it is 
 Moving to another LTS line is supported one line at a time (8.4 to 9.7), not by skipping one.
 
 The image is pinned by digest. Removing the Node never deletes the data volume.
+
+## Choosing a version
+
+`MYSQL_VERSION` picks the 8.4 or the 9.7 long-term support line. Going from 8.4 to 9.7 upgrades the data when MySQL
+starts, so back up first. Going back is refused.
 
 ## Outputs
 

@@ -1,7 +1,7 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/timescaledb"
 displayName: TimescaleDB
-version: 2.32.3
+version: 2.32.4
 kind: service
 description: TimescaleDB 2.32 on PostgreSQL 18 with a persistent volume, a readiness gate, and backup and restore operators.
 license: MIT

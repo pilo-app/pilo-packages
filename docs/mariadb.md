@@ -9,7 +9,7 @@ MariaDB 12.3 LTS with a persistent volume, an application database and user, and
 |  |  |
 | --- | --- |
 | Package | `@pilo/mariadb` |
-| Version | `12.3.4` |
+| Version | `12.3.5` |
 | Kind | service |
 | Runs on | linux, macos (amd64, arm64) |
 | Host needs | `docker`, `compose` |

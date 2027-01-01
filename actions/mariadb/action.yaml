@@ -1,7 +1,7 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/mariadb"
 displayName: MariaDB
-version: 12.3.4
+version: 12.3.5
 kind: service
 description: MariaDB 12.3 LTS with a persistent volume, an application database and user, and backup and restore operators.
 license: MIT

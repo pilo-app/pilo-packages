@@ -30,6 +30,11 @@ secret into the Node that needs it.
 - `backup` writes `BACKUP_DIR/<db>-<time>.sql.gz` (default `./backups`).
 - `restore` loads the file named by `BACKUP_FILE`.
 
+## Choosing a version
+
+`POSTGRES_VERSION` picks 15, 16, 17, 18 or 19. Choose it before the first deploy. A deploy that would point another
+major version at existing data is refused.
+
 ## Upgrade
 
 The image is pinned by digest. A minor update keeps the data volume.

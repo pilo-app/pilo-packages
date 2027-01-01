@@ -2,6 +2,16 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "MYSQL_VERSION": {
+      "type": "string",
+      "title": "MySQL version",
+      "enum": [
+        "8.4",
+        "9.7"
+      ],
+      "default": "9.7",
+      "description": "The long-term support line. Data can move from 8.4 to 9.7, never back."
+    },
     "MYSQL_DATABASE": {
       "type": "string",
       "title": "Database",

@@ -37,3 +37,8 @@ ships an Innovation release every quarter (26.10 at the time of writing); it is 
 Moving to another LTS line is supported one line at a time (8.4 to 9.7), not by skipping one.
 
 The image is pinned by digest. Removing the Node never deletes the data volume.
+
+## Choosing a version
+
+`MYSQL_VERSION` picks the 8.4 or the 9.7 long-term support line. Going from 8.4 to 9.7 upgrades the data when MySQL
+starts, so back up first. Going back is refused.

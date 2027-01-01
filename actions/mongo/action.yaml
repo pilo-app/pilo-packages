@@ -1,7 +1,7 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/mongo"
 displayName: MongoDB
-version: 9.0.9
+version: 9.0.10
 kind: service
 description: MongoDB 9 with authentication, a persistent volume, and backup and restore operators.
 license: MIT
