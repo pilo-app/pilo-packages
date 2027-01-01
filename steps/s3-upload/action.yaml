@@ -1,0 +1,26 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/s3-upload"
+displayName: S3 upload
+version: 1.0.0
+kind: workflow-step
+description: Uploads a file of an earlier step to S3 or a compatible storage.
+license: MIT
+categories: [devtools]
+tags: [s3-upload, workflow]
+os: [linux, macos]
+arch: [amd64, arm64]
+permissions:
+  network: egress
+step:
+  runsOn: host
+  entrypoint: run.sh
+  inputs:
+    - { name: file, label: File, type: file, required: true }
+    - { name: bucket, label: Bucket, type: text, required: true }
+    - { name: key, label: Object name, type: text, required: true }
+    - { name: endpoint, label: Endpoint, for storage other than AWS, type: text }
+    - { name: region, label: Region, type: text }
+    - { name: access_key, label: Access key, type: secret, required: true }
+    - { name: secret_key, label: Secret key, type: secret, required: true }
+  outputs:
+    - { name: uri, label: Address of the object, type: text }

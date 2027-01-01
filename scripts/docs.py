@@ -198,7 +198,7 @@ def catalog(packages, icons, pages):
 
 
 def build():
-    packages = sorted((Package(p) for p in ROOT.glob("*/*/action.yaml")), key=lambda p: p.title.lower())
+    packages = sorted((Package(p) for p in [*ROOT.glob("actions/*/action.yaml"), *ROOT.glob("channels/*/action.yaml")]), key=lambda p: p.title.lower())
     files = {}
     for p in packages:
         files[DOCS / f"{p.name}.md"] = p.page([q for q in packages if q.group == p.group])
@@ -228,11 +228,30 @@ def build():
         [[f'<img src="{icons}templates/{n}/icon.svg" width="24" height="24" alt="">', f"[{m['displayName']}]({pages}{n}.md)",
           f"`{m['version']}`", cell(m["description"])] for n, m in rows])
     files[DOCS / "README.md"] += stacks("../", "")
+    others = ""
+    for heading, folder, manifest in (("Workflow steps", "steps", "action.yaml"), ("Workflow templates", "workflows", "template.yaml")):
+        found = []
+        for path in sorted(ROOT.glob(f"{folder}/*/{manifest}")):
+            m, name = yaml.safe_load(path.read_text()), path.parent.name
+            body = (path.parent / "README.md").read_text().split("\n", 1)[1].strip()
+            page = (NOTE + f"[Wiki](README.md) › [{heading}](README.md#{anchor(heading)}) › {m['displayName']}\n\n"
+                    + f"# {m['displayName']}\n\n{m['description']}\n\n{body}\n")
+            if "step" in m:
+                for title, slots in (("Inputs", m["step"]["inputs"]), ("Outputs", m["step"]["outputs"])):
+                    page += f"\n## {title}\n\n" + table(["Name", "Label", "Type"], [[f"`{s['name']}`", cell(s["label"]), s["type"]] for s in slots])
+            files[DOCS / f"{name}.md"] = page
+            found.append((name, m))
+        if found:
+            others += f"\n### {heading}\n\n" + table(
+                ["", "Package", "Version", "What it is"],
+                [[f'<img src="@@{folder}/{n}/icon.svg" width="24" height="24" alt="">', f"[{m['displayName']}](##{n}.md)",
+                  f"`{m['version']}`", cell(m["description"])] for n, m in found])
+    files[DOCS / "README.md"] += others.replace("@@", "../").replace("(##", "(")
     readme = (ROOT / "README.md").read_text()
     start, end = "<!-- packages:start -->", "<!-- packages:end -->"
     before, rest = readme.split(start)
     after = rest.split(end)[1]
-    files[ROOT / "README.md"] = f"{before}{start}\n\n{catalog(packages, '', 'docs/')}{stacks('', 'docs/')}\n{end}{after}"
+    files[ROOT / "README.md"] = f"{before}{start}\n\n{catalog(packages, '', 'docs/')}{stacks('', 'docs/')}{others.replace('@@', '').replace('(##', '(docs/')}\n{end}{after}"
     return files
 
 

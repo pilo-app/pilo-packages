@@ -13,7 +13,7 @@ trap 'rm -rf "$work"' EXIT
 (umask 077; printf '%s\n' "$PILO_SIGNING_KEY" > "$work/key")
 failed=0
 
-for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/templates/*/; do
+for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/steps/*/ "$root"/workflows/*/ "$root"/templates/*/; do
   [ -f "$dir/action.yaml" ] || [ -f "$dir/template.yaml" ] || continue
   name="$(basename "$dir")"
   "$pilo" pkg pack "$dir" "$work/$name.tgz" > /dev/null

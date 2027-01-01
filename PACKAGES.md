@@ -1,8 +1,8 @@
 # Packages
 
-156 packages are on the list.
+160 packages are on the list.
 
-62 packages are written. Order: databases and proxies first, then channels, then Templates.
+67 packages are written. Order: databases and proxies first, then channels, then Templates.
 
 Written packages have a page in the [wiki](docs/README.md).
 
@@ -229,8 +229,17 @@ store that is maintained will take its place.
 
 | Package                     | What                                    | Status  |
 | --------------------------- | --------------------------------------- | ------- |
-| `@pilo/deploy-and-notify`   | Test, build, deploy, notify             | planned |
+| `@pilo/deploy-and-notify`   | Test, build, deploy, notify             | written |
+| `@pilo/weekly-cleanup`      | Weekly Docker cleanup                   | written |
 | `@pilo/nightly-backup`      | Nightly database backup and prune       | planned |
 | `@pilo/blue-green-deploy`   | Blue-green deploy with a health gate    | planned |
 | `@pilo/certificate-renewal` | Renew certificates and reload the proxy | planned |
 | `@pilo/db-migrate-release`  | Migrate, then release                   | planned |
+
+## Workflow steps (`steps/`, kind `workflow-step`)
+
+| Package              | What                                      | Status  |
+| -------------------- | ----------------------------------------- | ------- |
+| `@pilo/http-check`   | Wait until an address answers             | written |
+| `@pilo/docker-prune` | Remove unused images and build cache      | written |
+| `@pilo/s3-upload`    | Upload a file to S3-compatible storage    | written |

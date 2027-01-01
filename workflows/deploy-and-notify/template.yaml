@@ -1,0 +1,14 @@
+apiVersion: template.pilo.dev/v1alpha1
+name: "@pilo/deploy-and-notify"
+displayName: Deploy and notify
+version: 1.0.0
+kind: workflow-template
+description: Runs your tests, deploys a Node, checks that it answers and tells you how it went.
+license: MIT
+categories: [devtools]
+tags: [deploy-and-notify, workflow]
+workflow: workflow.json
+dependencies:
+  - package: "@pilo/http-check"
+    version: 1.0.0
+    digest: sha256:11306482cb1d6f168ae744c1f7d17f20f0943fb7714311a999e7851e2d92e249

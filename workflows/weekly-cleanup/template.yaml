@@ -1,0 +1,14 @@
+apiVersion: template.pilo.dev/v1alpha1
+name: "@pilo/weekly-cleanup"
+displayName: Weekly cleanup
+version: 1.0.0
+kind: workflow-template
+description: Removes unused Docker images and build cache every week and tells you when it fails.
+license: MIT
+categories: [devtools]
+tags: [weekly-cleanup, workflow]
+workflow: workflow.json
+dependencies:
+  - package: "@pilo/docker-prune"
+    version: 1.0.0
+    digest: sha256:321f42a7a6cb3c7b111bad1102e15cd1161fafd989172e363929e17ed7b7a35d

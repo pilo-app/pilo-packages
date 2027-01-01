@@ -1,0 +1,21 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/docker-prune"
+displayName: Docker prune
+version: 1.0.0
+kind: workflow-step
+description: Frees disk space by removing unused Docker images and build cache, never volumes.
+license: MIT
+categories: [devtools]
+tags: [docker-prune, workflow]
+os: [linux, macos]
+arch: [amd64, arm64]
+permissions:
+  network: none
+step:
+  runsOn: host
+  entrypoint: run.sh
+  inputs:
+    - { name: older_hours, label: Only older than, in hours, type: number }
+    - { name: all_images, label: Also images with a name that nothing uses, type: boolean }
+  outputs:
+    - { name: reclaimed, label: Space freed, type: text }

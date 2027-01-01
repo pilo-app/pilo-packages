@@ -1,0 +1,22 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/http-check"
+displayName: HTTP check
+version: 1.0.0
+kind: workflow-step
+description: Waits until an address answers with a successful status, trying again a set number of times.
+license: MIT
+categories: [devtools]
+tags: [http-check, workflow]
+os: [linux, macos]
+arch: [amd64, arm64]
+permissions:
+  network: egress
+step:
+  runsOn: host
+  entrypoint: run.sh
+  inputs:
+    - { name: url, label: Address, type: text, required: true }
+    - { name: attempts, label: Attempts, type: number }
+    - { name: delay, label: Seconds between attempts, type: number }
+  outputs:
+    - { name: status, label: Status, type: number }

@@ -123,3 +123,18 @@ One page for each of the 59 official packages: how to use it, every setting, sec
 | <img src="../templates/elk/icon.svg" width="24" height="24" alt=""> | [ELK stack](elk.md) | `1.0.0` | Elasticsearch, Logstash and Kibana, with sign-in, on one Host. |
 | <img src="../templates/logging/icon.svg" width="24" height="24" alt=""> | [Logging stack](logging.md) | `1.0.0` | Loki, Alloy and Grafana to search the logs of every container on a Host. |
 | <img src="../templates/monitoring/icon.svg" width="24" height="24" alt=""> | [Monitoring stack](monitoring.md) | `1.0.0` | Prometheus, Node exporter, Loki, Alloy and Grafana for a Host's metrics and container logs. |
+
+### Workflow steps
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="../steps/docker-prune/icon.svg" width="24" height="24" alt=""> | [Docker prune](docker-prune.md) | `1.0.0` | Frees disk space by removing unused Docker images and build cache, never volumes. |
+| <img src="../steps/http-check/icon.svg" width="24" height="24" alt=""> | [HTTP check](http-check.md) | `1.0.0` | Waits until an address answers with a successful status, trying again a set number of times. |
+| <img src="../steps/s3-upload/icon.svg" width="24" height="24" alt=""> | [S3 upload](s3-upload.md) | `1.0.0` | Uploads a file of an earlier step to S3 or a compatible storage. |
+
+### Workflow templates
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="../workflows/deploy-and-notify/icon.svg" width="24" height="24" alt=""> | [Deploy and notify](deploy-and-notify.md) | `1.0.0` | Runs your tests, deploys a Node, checks that it answers and tells you how it went. |
+| <img src="../workflows/weekly-cleanup/icon.svg" width="24" height="24" alt=""> | [Weekly cleanup](weekly-cleanup.md) | `1.0.0` | Removes unused Docker images and build cache every week and tells you when it fails. |

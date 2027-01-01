@@ -1,0 +1,122 @@
+{
+  "apiVersion": "pilo.workflow/v1alpha2",
+  "id": "deploy-and-notify",
+  "name": "Deploy and notify",
+  "trigger": {
+    "kind": "manual"
+  },
+  "binding": null,
+  "steps": [
+    {
+      "id": "test",
+      "name": "Test",
+      "kind": "script",
+      "host": null,
+      "shell": "sh",
+      "script": "set -e\n# Put your test commands here.\n",
+      "workingDirectory": "",
+      "env": [],
+      "uses": [],
+      "publishes": []
+    },
+    {
+      "id": "deploy",
+      "name": "Deploy",
+      "kind": "deploy",
+      "environment": null,
+      "resourceId": null,
+      "image": {
+        "from": "literal",
+        "value": ""
+      },
+      "healthSeconds": 60
+    },
+    {
+      "id": "check",
+      "name": "Check",
+      "kind": "package",
+      "package": "@pilo/http-check@1.0.0",
+      "host": null,
+      "inputs": [
+        {
+          "name": "url",
+          "value": {
+            "from": "literal",
+            "value": "http://127.0.0.1:8000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "name": "Tell success",
+      "kind": "notification",
+      "channel": null,
+      "message": {
+        "from": "literal",
+        "value": "The deploy finished and the service answers."
+      }
+    },
+    {
+      "id": "failed",
+      "name": "Tell failure",
+      "kind": "notification",
+      "channel": null,
+      "message": {
+        "from": "literal",
+        "value": "The deploy did not finish. Open the run to see why."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "trigger",
+      "target": "test",
+      "outcome": "success"
+    },
+    {
+      "id": "e2",
+      "source": "test",
+      "target": "deploy",
+      "outcome": "success"
+    },
+    {
+      "id": "e3",
+      "source": "deploy",
+      "target": "check",
+      "outcome": "success"
+    },
+    {
+      "id": "e4",
+      "source": "check",
+      "target": "done",
+      "outcome": "success"
+    },
+    {
+      "id": "f1",
+      "source": "test",
+      "target": "failed",
+      "outcome": "failure"
+    },
+    {
+      "id": "f2",
+      "source": "deploy",
+      "target": "failed",
+      "outcome": "failure"
+    },
+    {
+      "id": "f3",
+      "source": "check",
+      "target": "failed",
+      "outcome": "failure"
+    }
+  ],
+  "policy": {
+    "timeoutSeconds": 3600,
+    "retryLimit": 0,
+    "concurrency": 1,
+    "debounceSeconds": 0,
+    "supersede": false
+  }
+}

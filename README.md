@@ -139,6 +139,21 @@ New here? Read [Using a package](docs/guides/using-packages.md).
 | <img src="templates/logging/icon.svg" width="24" height="24" alt=""> | [Logging stack](docs/logging.md) | `1.0.0` | Loki, Alloy and Grafana to search the logs of every container on a Host. |
 | <img src="templates/monitoring/icon.svg" width="24" height="24" alt=""> | [Monitoring stack](docs/monitoring.md) | `1.0.0` | Prometheus, Node exporter, Loki, Alloy and Grafana for a Host's metrics and container logs. |
 
+### Workflow steps
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="steps/docker-prune/icon.svg" width="24" height="24" alt=""> | [Docker prune](docs/docker-prune.md) | `1.0.0` | Frees disk space by removing unused Docker images and build cache, never volumes. |
+| <img src="steps/http-check/icon.svg" width="24" height="24" alt=""> | [HTTP check](docs/http-check.md) | `1.0.0` | Waits until an address answers with a successful status, trying again a set number of times. |
+| <img src="steps/s3-upload/icon.svg" width="24" height="24" alt=""> | [S3 upload](docs/s3-upload.md) | `1.0.0` | Uploads a file of an earlier step to S3 or a compatible storage. |
+
+### Workflow templates
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="workflows/deploy-and-notify/icon.svg" width="24" height="24" alt=""> | [Deploy and notify](docs/deploy-and-notify.md) | `1.0.0` | Runs your tests, deploys a Node, checks that it answers and tells you how it went. |
+| <img src="workflows/weekly-cleanup/icon.svg" width="24" height="24" alt=""> | [Weekly cleanup](docs/weekly-cleanup.md) | `1.0.0` | Removes unused Docker images and build cache every week and tells you when it fails. |
+
 <!-- packages:end -->
 
 ## Repository

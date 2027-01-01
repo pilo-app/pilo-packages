@@ -6,7 +6,7 @@ pilo="${1:-}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 failed=0
 
-for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/templates/*/; do
+for dir in "$root"/actions/*/ "$root"/channels/*/ "$root"/steps/*/ "$root"/workflows/*/ "$root"/templates/*/; do
   [ -f "$dir/action.yaml" ] || [ -f "$dir/template.yaml" ] || continue
   name="$(basename "$dir")"
   echo "== $name"

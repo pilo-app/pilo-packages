@@ -1,0 +1,60 @@
+{
+  "apiVersion": "pilo.workflow/v1alpha2",
+  "id": "weekly-cleanup",
+  "name": "Weekly cleanup",
+  "trigger": {
+    "kind": "cron",
+    "expression": "0 3 * * 0",
+    "timezone": "UTC"
+  },
+  "binding": null,
+  "steps": [
+    {
+      "id": "prune",
+      "name": "Prune",
+      "kind": "package",
+      "package": "@pilo/docker-prune@1.0.0",
+      "host": null,
+      "inputs": [
+        {
+          "name": "older_hours",
+          "value": {
+            "from": "literal",
+            "value": "168"
+          }
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "name": "Tell failure",
+      "kind": "notification",
+      "channel": null,
+      "message": {
+        "from": "literal",
+        "value": "The weekly cleanup failed."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "trigger",
+      "target": "prune",
+      "outcome": "success"
+    },
+    {
+      "id": "f1",
+      "source": "prune",
+      "target": "failed",
+      "outcome": "failure"
+    }
+  ],
+  "policy": {
+    "timeoutSeconds": 3600,
+    "retryLimit": 0,
+    "concurrency": 1,
+    "debounceSeconds": 0,
+    "supersede": false
+  }
+}
