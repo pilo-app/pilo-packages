@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/node-exporter"
+displayName: Node exporter
+version: 1.13.1
+kind: service
+description: Prometheus exporter for the Host's CPU, memory, disk and network.
+license: Apache-2.0
+homepage: https://github.com/prometheus/node_exporter
+categories: [observability]
+tags: [node-exporter, prometheus, metrics, monitoring]
+os: [linux]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [host]
+  privileged: false
+  hostAdmin: true
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

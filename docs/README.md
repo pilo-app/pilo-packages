@@ -2,7 +2,7 @@
 
 # Pilo packages wiki
 
-One page for each of the 48 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
+One page for each of the 59 official packages: how to use it, every setting, secret and output, its operators and the access it asks for.
 
 ## Guides
 
@@ -45,6 +45,15 @@ One page for each of the 48 official packages: how to use it, every setting, sec
 | <img src="../actions/nginx/icon.svg" width="24" height="24" alt=""> | [Nginx](nginx.md) | `1.30.9` | Nginx reverse proxy for one site and one upstream, with WebSocket support and a readiness gate. |
 | <img src="../actions/traefik/icon.svg" width="24" height="24" alt=""> | [Traefik](traefik.md) | `3.8.3` | Traefik reverse proxy with automatic HTTPS for one domain and one upstream. |
 
+### Networking and VPN
+
+|  | Package | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="../actions/headscale/icon.svg" width="24" height="24" alt=""> | [Headscale (Headplane)](headscale.md) | `0.29.9` | Headscale, a self-hosted control server for Tailscale clients, with the Headplane web panel for users and devices. |
+| <img src="../actions/netbird/icon.svg" width="24" height="24" alt=""> | [NetBird](netbird.md) | `0.86.1` | NetBird, a self-hosted private network with its own sign-in, users, groups and access rules, with automatic HTTPS. |
+| <img src="../actions/openvpn/icon.svg" width="24" height="24" alt=""> | [OpenVPN (Pritunl)](openvpn.md) | `1.34.4822` | OpenVPN server with the Pritunl web panel for organisations and users, with its own MongoDB. |
+| <img src="../actions/wireguard/icon.svg" width="24" height="24" alt=""> | [WireGuard (wg-easy)](wireguard.md) | `15.5.0` | WireGuard VPN with the wg-easy web panel to create, disable and remove each person's access. |
+
 ### Apps and runtimes
 
 |  | Package | Version | What it is |
@@ -70,7 +79,12 @@ One page for each of the 48 official packages: how to use it, every setting, sec
 
 |  | Package | Version | What it is |
 | --- | --- | --- | --- |
-| <img src="../actions/grafana/icon.svg" width="24" height="24" alt=""> | [Grafana](grafana.md) | `13.4.1` | Grafana 13 with a required admin password, a persistent volume and an optional Prometheus data source. |
+| <img src="../actions/grafana/icon.svg" width="24" height="24" alt=""> | [Grafana](grafana.md) | `13.4.2` | Grafana 13 with a required admin password, a persistent volume and an optional Prometheus and Loki data sources. |
+| <img src="../actions/alloy/icon.svg" width="24" height="24" alt=""> | [Grafana Alloy](alloy.md) | `1.23.0` | Grafana Alloy that sends the logs of every container on the Host to Loki. |
+| <img src="../actions/kibana/icon.svg" width="24" height="24" alt=""> | [Kibana](kibana.md) | `9.6.0` | Kibana for an Elasticsearch with sign-in, which it sets up its own user in. |
+| <img src="../actions/logstash/icon.svg" width="24" height="24" alt=""> | [Logstash](logstash.md) | `9.6.0` | Logstash that takes Beats and JSON lines and writes them to Elasticsearch. |
+| <img src="../actions/loki/icon.svg" width="24" height="24" alt=""> | [Loki](loki.md) | `3.7.11` | Grafana Loki log database on one server, with a retention period and a persistent volume. |
+| <img src="../actions/node-exporter/icon.svg" width="24" height="24" alt=""> | [Node exporter](node-exporter.md) | `1.13.1` | Prometheus exporter for the Host's CPU, memory, disk and network. |
 | <img src="../actions/openobserve/icon.svg" width="24" height="24" alt=""> | [OpenObserve](openobserve.md) | `1.2.0` | OpenObserve single-node logs, metrics and traces platform with a required root account and local disk storage. |
 | <img src="../actions/prometheus/icon.svg" width="24" height="24" alt=""> | [Prometheus](prometheus.md) | `3.17.0` | Prometheus 3 with the targets you list, a retention period and a persistent volume. |
 | <img src="../actions/uptime-kuma/icon.svg" width="24" height="24" alt=""> | [Uptime Kuma](uptime-kuma.md) | `2.5.13` | Uptime Kuma 2, a self-hosted uptime monitor with a status page, on a persistent volume. |
@@ -81,6 +95,8 @@ One page for each of the 48 official packages: how to use it, every setting, sec
 | --- | --- | --- | --- |
 | <img src="../actions/gitea/icon.svg" width="24" height="24" alt=""> | [Gitea](gitea.md) | `28.5.0` | Gitea 28 self-hosted Git service (rootless) with SQLite by default, SSH, Actions and a first administrator created for you. |
 | <img src="../actions/gitea-runner/icon.svg" width="24" height="24" alt=""> | [Gitea Actions runner](gitea-runner.md) | `0.6.1` | Gitea Actions runner (act_runner) that registers itself with a Gitea instance and runs jobs in Docker containers. |
+| <img src="../actions/github-runner/icon.svg" width="24" height="24" alt=""> | [GitHub Actions runner](github-runner.md) | `2.339.1` | GitHub Actions self-hosted runner that registers itself and can use the Host's Docker. |
+| <img src="../actions/gitlab-runner/icon.svg" width="24" height="24" alt=""> | [GitLab Runner](gitlab-runner.md) | `19.7.0` | GitLab Runner with the Docker executor that registers itself with your GitLab. |
 
 ### Security
 
@@ -99,3 +115,11 @@ One page for each of the 48 official packages: how to use it, every setting, sec
 | <img src="../channels/channel-slack/icon.svg" width="24" height="24" alt=""> | [Slack](channel-slack.md) | `1.0.0` | Posts notifications to a Slack channel through an incoming webhook. |
 | <img src="../channels/channel-telegram/icon.svg" width="24" height="24" alt=""> | [Telegram](channel-telegram.md) | `1.0.0` | Sends notifications to a Telegram chat, group or channel through a bot. |
 | <img src="../channels/channel-webhook/icon.svg" width="24" height="24" alt=""> | [Webhook](channel-webhook.md) | `1.0.0` | Sends notifications as signed JSON POST requests to any HTTP endpoint. |
+
+### Stack templates
+
+|  | Template | Version | What it is |
+| --- | --- | --- | --- |
+| <img src="../templates/elk/icon.svg" width="24" height="24" alt=""> | [ELK stack](elk.md) | `1.0.0` | Elasticsearch, Logstash and Kibana, with sign-in, on one Host. |
+| <img src="../templates/logging/icon.svg" width="24" height="24" alt=""> | [Logging stack](logging.md) | `1.0.0` | Loki, Alloy and Grafana to search the logs of every container on a Host. |
+| <img src="../templates/monitoring/icon.svg" width="24" height="24" alt=""> | [Monitoring stack](monitoring.md) | `1.0.0` | Prometheus, Node exporter, Loki, Alloy and Grafana for a Host's metrics and container logs. |

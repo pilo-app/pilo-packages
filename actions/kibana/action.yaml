@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/kibana"
+displayName: Kibana
+version: 9.6.0
+kind: service
+description: Kibana for an Elasticsearch with sign-in, which it sets up its own user in.
+license: Elastic-2.0
+homepage: https://www.elastic.co/kibana
+categories: [observability]
+tags: [kibana, elasticsearch, elk, logs]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

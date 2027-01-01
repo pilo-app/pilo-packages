@@ -1,0 +1,18 @@
+services:
+  runner:
+    image: gitlab/gitlab-runner:alpine-v19.7.0@sha256:d98406bb9822398c685e22861fb70a0305f9bb6cd6c36138f862de91a4d7ead3
+    restart: unless-stopped
+    entrypoint: ["/usr/bin/dumb-init", "/bin/sh", "/entry.sh"]
+    environment:
+      CI_SERVER_URL: ${GITLAB_URL:?GITLAB_URL is required}
+      CI_SERVER_TOKEN: ${GITLAB_RUNNER_TOKEN:?GITLAB_RUNNER_TOKEN is required}
+      DOCKER_IMAGE: ${GITLAB_RUNNER_IMAGE:-alpine:3}
+      RUNNER_NAME: ${GITLAB_RUNNER_NAME:-pilo-runner}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./entry.sh:/entry.sh:ro
+      - config:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  config:

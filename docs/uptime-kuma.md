@@ -58,4 +58,4 @@ removing the Node never deletes it. The Docker socket is not mounted, so Uptime 
 
 ## See also
 
-More in Observability: [Grafana](grafana.md) · [OpenObserve](openobserve.md) · [Prometheus](prometheus.md)
+More in Observability: [Grafana](grafana.md) · [Grafana Alloy](alloy.md) · [Kibana](kibana.md) · [Logstash](logstash.md) · [Loki](loki.md) · [Node exporter](node-exporter.md) · [OpenObserve](openobserve.md) · [Prometheus](prometheus.md)

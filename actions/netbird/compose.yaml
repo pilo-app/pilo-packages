@@ -1,0 +1,52 @@
+services:
+  # One domain serves the panel, the API and the clients' connections, so the proxy is part of the package.
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      server:
+        condition: service_started
+      dashboard:
+        condition: service_started
+    ports:
+      - "${NETBIRD_BIND:-0.0.0.0}:${NETBIRD_HTTP_PORT:-80}:80"
+      - "${NETBIRD_BIND:-0.0.0.0}:${NETBIRD_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+    healthcheck:
+      # Asks the server through the network: it listens only after its first start has downloaded what it needs.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://server:80/oauth2/.well-known/openid-configuration"]
+      interval: 5s
+      timeout: 3s
+      retries: 100
+
+  server:
+    image: netbirdio/netbird-server:0.86.1@sha256:f120af4a588bd4e7eb7531af9a92c510b8e98f18eda168bbf3d01e2818186479
+    restart: unless-stopped
+    command: ["--config", "/etc/netbird/config.yaml"]
+    ports:
+      - "${NETBIRD_STUN_PORT:-3478}:${NETBIRD_STUN_PORT:-3478}/udp"
+    volumes:
+      - ./config/server.yaml:/etc/netbird/config.yaml:ro
+      - data:/var/lib/netbird
+
+  dashboard:
+    image: netbirdio/dashboard:v2.104.0@sha256:45b05550f40e9c77843fd5c9d17f33a64274f0e89072296a078b9ebb6655b26c
+    restart: unless-stopped
+    environment:
+      NETBIRD_MGMT_API_ENDPOINT: ${NETBIRD_URL:-}
+      NETBIRD_MGMT_GRPC_API_ENDPOINT: ${NETBIRD_URL:-}
+      AUTH_AUDIENCE: netbird-dashboard
+      AUTH_CLIENT_ID: netbird-dashboard
+      AUTH_CLIENT_SECRET: ""
+      AUTH_AUTHORITY: ${NETBIRD_URL:-}/oauth2
+      USE_AUTH0: "false"
+      AUTH_SUPPORTED_SCOPES: openid profile email groups
+      AUTH_REDIRECT_URI: /nb-auth
+      AUTH_SILENT_REDIRECT_URI: /nb-silent-auth
+      NGINX_SSL_PORT: "443"
+      LETSENCRYPT_DOMAIN: none
+volumes:
+  certs:
+  data:

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/github-runner"
+displayName: GitHub Actions runner
+version: 2.339.1
+kind: service
+description: GitHub Actions self-hosted runner that registers itself and can use the Host's Docker.
+license: MIT
+homepage: https://github.com/actions/runner
+categories: [devtools, ci]
+tags: [github, actions, runner, ci]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: [volumes, docker-socket]
+  privileged: false
+  hostAdmin: true
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

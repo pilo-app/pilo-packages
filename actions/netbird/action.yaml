@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/netbird"
+displayName: NetBird
+version: 0.86.1
+kind: service
+description: NetBird, a self-hosted private network with its own sign-in, users, groups and access rules, with automatic HTTPS.
+license: AGPL-3.0-only
+homepage: https://netbird.io
+categories: [networking]
+tags: [netbird, wireguard, vpn, users, zero-trust]
+os: [linux]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "KIBANA_ELASTICSEARCH_URL": {
+      "type": "string",
+      "title": "Elasticsearch address",
+      "default": "http://elasticsearch:9200",
+      "description": "With a Board Network, Elasticsearch is reached by its Node's name."
+    },
+    "KIBANA_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "default": "http://localhost:5601",
+      "description": "The address people open Kibana at."
+    },
+    "KIBANA_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 5601,
+      "description": "The Host port Kibana is published on."
+    },
+    "KIBANA_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

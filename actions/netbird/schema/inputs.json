@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "NETBIRD_DOMAIN": {
+      "type": "string",
+      "title": "Domain",
+      "description": "A domain that points at the Host, such as vpn.example.com. The certificate is issued for it."
+    },
+    "NETBIRD_HTTP_PORT": {
+      "type": "number",
+      "title": "HTTP port",
+      "default": 80,
+      "description": "Needed as 80 for the certificate."
+    },
+    "NETBIRD_HTTPS_PORT": {
+      "type": "number",
+      "title": "HTTPS port",
+      "default": 443,
+      "description": "The port the panel and clients use."
+    },
+    "NETBIRD_STUN_PORT": {
+      "type": "number",
+      "title": "STUN port",
+      "default": 3478,
+      "description": "UDP port clients use to find a direct path."
+    },
+    "NETBIRD_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "0.0.0.0",
+      "description": "The address of the HTTP and HTTPS ports."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "NETBIRD_DOMAIN"
+  ]
+}

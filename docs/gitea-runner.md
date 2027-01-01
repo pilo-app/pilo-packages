@@ -62,4 +62,4 @@ Gitea Actions runner (act_runner) that registers itself with a Gitea instance an
 
 ## See also
 
-More in Developer tools: [Gitea](gitea.md)
+More in Developer tools: [Gitea](gitea.md) · [GitHub Actions runner](github-runner.md) · [GitLab Runner](gitlab-runner.md)

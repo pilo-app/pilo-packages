@@ -20,6 +20,11 @@ does not cover them. Check each owner's brand rules before using a logo for anyt
 | cassandra, elasticsearch, influxdb, neo4j | [Devicon](https://github.com/devicons/devicon) |
 | timescaledb | The project's GitHub organisation avatar |
 | traefik | [traefik/traefik](https://github.com/traefik/traefik/tree/master/webui/public/icons) |
+| wireguard | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
+| openvpn | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
+| headscale | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
+| netbird | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
+| alloy, loki, kibana, logstash, github-runner, gitlab-runner, node-exporter | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) (node-exporter uses the Prometheus logo) |
 | typesense | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
 | caddy, go-app, grafana, nginx, node-app, openbao, pgadmin, phpmyadmin, redis, valkey, Discord, Slack, Telegram | [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) |
 

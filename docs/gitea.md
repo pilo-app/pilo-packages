@@ -75,4 +75,4 @@ Gitea 28 (rootless image): Git hosting, issues, pull requests, packages and Acti
 
 ## See also
 
-More in Developer tools: [Gitea Actions runner](gitea-runner.md)
+More in Developer tools: [Gitea Actions runner](gitea-runner.md) · [GitHub Actions runner](github-runner.md) · [GitLab Runner](gitlab-runner.md)

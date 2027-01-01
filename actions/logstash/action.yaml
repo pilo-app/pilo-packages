@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/logstash"
+displayName: Logstash
+version: 9.6.0
+kind: service
+description: Logstash that takes Beats and JSON lines and writes them to Elasticsearch.
+license: Elastic-2.0
+homepage: https://www.elastic.co/logstash
+categories: [observability]
+tags: [logstash, elasticsearch, elk, logs]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

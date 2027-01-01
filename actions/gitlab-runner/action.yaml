@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/gitlab-runner"
+displayName: GitLab Runner
+version: 19.7.0
+kind: service
+description: GitLab Runner with the Docker executor that registers itself with your GitLab.
+license: MIT
+homepage: https://docs.gitlab.com/runner
+categories: [devtools, ci]
+tags: [gitlab, runner, ci]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: [volumes, docker-socket]
+  privileged: false
+  hostAdmin: true
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -63,4 +63,4 @@ One OpenObserve node: logs, metrics and traces in one place, stored on local dis
 
 ## See also
 
-More in Observability: [Grafana](grafana.md) · [Prometheus](prometheus.md) · [Uptime Kuma](uptime-kuma.md)
+More in Observability: [Grafana](grafana.md) · [Grafana Alloy](alloy.md) · [Kibana](kibana.md) · [Logstash](logstash.md) · [Loki](loki.md) · [Node exporter](node-exporter.md) · [Prometheus](prometheus.md) · [Uptime Kuma](uptime-kuma.md)

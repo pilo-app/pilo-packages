@@ -1,9 +1,9 @@
 apiVersion: action.pilo.dev/v1alpha1
 name: "@pilo/grafana"
 displayName: Grafana
-version: 13.4.1
+version: 13.4.2
 kind: service
-description: Grafana 13 with a required admin password, a persistent volume and an optional Prometheus data source.
+description: Grafana 13 with a required admin password, a persistent volume and an optional Prometheus and Loki data sources.
 license: MIT
 homepage: https://grafana.com
 categories: [observability]

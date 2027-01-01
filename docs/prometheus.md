@@ -66,4 +66,4 @@ The image is pinned by digest. Removing the Node never deletes the data volume.
 
 ## See also
 
-More in Observability: [Grafana](grafana.md) · [OpenObserve](openobserve.md) · [Uptime Kuma](uptime-kuma.md)
+More in Observability: [Grafana](grafana.md) · [Grafana Alloy](alloy.md) · [Kibana](kibana.md) · [Logstash](logstash.md) · [Loki](loki.md) · [Node exporter](node-exporter.md) · [OpenObserve](openobserve.md) · [Uptime Kuma](uptime-kuma.md)

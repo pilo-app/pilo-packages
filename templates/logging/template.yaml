@@ -1,0 +1,20 @@
+apiVersion: template.pilo.dev/v1alpha1
+name: "@pilo/logging"
+displayName: Logging stack
+version: 1.0.0
+kind: template
+description: Loki, Alloy and Grafana to search the logs of every container on a Host.
+license: MIT
+categories: [observability]
+tags: [logging, stack, logs, monitoring]
+stack: stack.json
+dependencies:
+  - package: "@pilo/alloy"
+    version: 1.23.0
+    digest: sha256:aa2a7eb8a16d0edd7959b71124ba65a73acd73817f3ee7b8f07049375c5f1658
+  - package: "@pilo/grafana"
+    version: 13.4.2
+    digest: sha256:325e76c898d56cee190ff85e8cf0f681f62ffb7023838239637acc8b8dbdc3b5
+  - package: "@pilo/loki"
+    version: 3.7.11
+    digest: sha256:ecccc89c87ce5a1fb3246690c9bb281bf935cd3c2df42f7ee43c9644b9e11e6a

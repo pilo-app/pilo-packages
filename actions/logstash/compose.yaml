@@ -1,0 +1,23 @@
+services:
+  logstash:
+    image: docker.elastic.co/logstash/logstash:9.6.0@sha256:1d29ec360c788c3525e37e39440a230bbbeff250323bd9ef32761b8904cb518c
+    restart: unless-stopped
+    environment:
+      LS_JAVA_OPTS: -Xms${LOGSTASH_HEAP:-512m} -Xmx${LOGSTASH_HEAP:-512m}
+      XPACK_MONITORING_ENABLED: "false"
+      ELASTICSEARCH_URL: ${LOGSTASH_ELASTICSEARCH_URL:-http://elasticsearch:9200}
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?ELASTIC_PASSWORD is required}
+    ports:
+      - "${LOGSTASH_BIND:-127.0.0.1}:${LOGSTASH_BEATS_PORT:-5044}:5044"
+      - "${LOGSTASH_BIND:-127.0.0.1}:${LOGSTASH_JSON_PORT:-5000}:5000"
+    volumes:
+      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - data:/usr/share/logstash/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:9600/"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+volumes:
+  data:

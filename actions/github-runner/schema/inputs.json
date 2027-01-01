@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "GITHUB_URL": {
+      "type": "string",
+      "title": "Repository or organization",
+      "description": "Such as https://github.com/owner/repository."
+    },
+    "GITHUB_RUNNER_NAME": {
+      "type": "string",
+      "title": "Name",
+      "default": "pilo-runner",
+      "description": "The runner's name in GitHub."
+    },
+    "GITHUB_RUNNER_LABELS": {
+      "type": "string",
+      "title": "Labels",
+      "default": "pilo",
+      "description": "Comma-separated labels for runs-on."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "GITHUB_URL"
+  ]
+}

@@ -1,0 +1,26 @@
+apiVersion: template.pilo.dev/v1alpha1
+name: "@pilo/monitoring"
+displayName: Monitoring stack
+version: 1.0.0
+kind: template
+description: Prometheus, Node exporter, Loki, Alloy and Grafana for a Host's metrics and container logs.
+license: MIT
+categories: [observability]
+tags: [monitoring, stack, logs, monitoring]
+stack: stack.json
+dependencies:
+  - package: "@pilo/alloy"
+    version: 1.23.0
+    digest: sha256:aa2a7eb8a16d0edd7959b71124ba65a73acd73817f3ee7b8f07049375c5f1658
+  - package: "@pilo/grafana"
+    version: 13.4.2
+    digest: sha256:325e76c898d56cee190ff85e8cf0f681f62ffb7023838239637acc8b8dbdc3b5
+  - package: "@pilo/loki"
+    version: 3.7.11
+    digest: sha256:ecccc89c87ce5a1fb3246690c9bb281bf935cd3c2df42f7ee43c9644b9e11e6a
+  - package: "@pilo/node-exporter"
+    version: 1.13.1
+    digest: sha256:a6cc140e251333febccbfddbeb534c6b3bfcf9a347f4901ef5eebb66488f0ad2
+  - package: "@pilo/prometheus"
+    version: 3.17.0
+    digest: sha256:efa7ab34b6a876b285d77f5e1779506230b83dd58d37edfc1e0964a50a697e90

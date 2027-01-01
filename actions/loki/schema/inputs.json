@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "LOKI_PORT": {
+      "type": "number",
+      "title": "Port",
+      "default": 3100,
+      "description": "The Host port Loki is published on."
+    },
+    "LOKI_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "LOKI_RETENTION": {
+      "type": "string",
+      "title": "Retention",
+      "default": "744h",
+      "description": "How long logs are kept, such as 744h."
+    }
+  },
+  "additionalProperties": false
+}

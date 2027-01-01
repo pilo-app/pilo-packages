@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "beats": {
+      "type": "string",
+      "description": "Where Beats send to."
+    },
+    "json": {
+      "type": "string",
+      "description": "Where JSON lines are sent to."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+apiVersion: template.pilo.dev/v1alpha1
+name: "@pilo/elk"
+displayName: ELK stack
+version: 1.0.0
+kind: template
+description: Elasticsearch, Logstash and Kibana, with sign-in, on one Host.
+license: MIT
+categories: [observability]
+tags: [elk, stack, logs, monitoring]
+stack: stack.json
+dependencies:
+  - package: "@pilo/elasticsearch"
+    version: 9.6.0
+    digest: sha256:7ecdf4164cc678f907c6a3127f9b20258635742cb4ff92345bf5dd5f5f14b436
+  - package: "@pilo/kibana"
+    version: 9.6.0
+    digest: sha256:f80b34633e83bc5d658e8b9444c9721c828f1b6cc8212452e34d19e8d1e089e9
+  - package: "@pilo/logstash"
+    version: 9.6.0
+    digest: sha256:fe23b163a3d91fe2cf9351df375c2700799e8565badc06c561b321382a4c2476

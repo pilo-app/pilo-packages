@@ -1,0 +1,19 @@
+services:
+  runner:
+    image: ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
+    restart: unless-stopped
+    # Root, so that it can keep its registration on the volume and use the Docker socket.
+    user: root
+    command: ["bash", "/entry.sh"]
+    environment:
+      RUNNER_ALLOW_RUNASROOT: "1"
+      GITHUB_URL: ${GITHUB_URL:?GITHUB_URL is required}
+      GITHUB_RUNNER_TOKEN: ${GITHUB_RUNNER_TOKEN:?GITHUB_RUNNER_TOKEN is required}
+      GITHUB_RUNNER_NAME: ${GITHUB_RUNNER_NAME:-pilo-runner}
+      GITHUB_RUNNER_LABELS: ${GITHUB_RUNNER_LABELS:-pilo}
+    volumes:
+      - ./entry.sh:/entry.sh:ro
+      - state:/state
+      - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  state:

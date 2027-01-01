@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "OPENVPN_PORT": {
+      "type": "number",
+      "title": "VPN port",
+      "default": 1194,
+      "description": "UDP port devices connect to. Give the server you add in the panel the same port."
+    },
+    "OPENVPN_UI_PORT": {
+      "type": "number",
+      "title": "Panel port",
+      "default": 9443,
+      "description": "The Host port of the web panel, over HTTPS."
+    },
+    "OPENVPN_UI_BIND": {
+      "type": "string",
+      "title": "Panel address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps the panel on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

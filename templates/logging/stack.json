@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "id": "loki",
+      "name": "Loki",
+      "package": "@pilo/loki@3.7.11"
+    },
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "package": "@pilo/alloy@1.23.0",
+      "config": {
+        "ALLOY_LOKI_URL": "http://loki:3100"
+      }
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "package": "@pilo/grafana@13.4.2",
+      "config": {
+        "GRAFANA_LOKI_URL": "http://loki:3100"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "alloy",
+      "target": "loki"
+    },
+    {
+      "source": "grafana",
+      "target": "loki"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "description": "Address of the panel and of the server clients connect to."
+    },
+    "setup_url": {
+      "type": "string",
+      "description": "Where the first account is made."
+    }
+  },
+  "additionalProperties": false
+}

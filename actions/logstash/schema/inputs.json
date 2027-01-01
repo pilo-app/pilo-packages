@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "LOGSTASH_ELASTICSEARCH_URL": {
+      "type": "string",
+      "title": "Elasticsearch address",
+      "default": "http://elasticsearch:9200",
+      "description": "With a Board Network, Elasticsearch is reached by its Node's name."
+    },
+    "LOGSTASH_HEAP": {
+      "type": "string",
+      "title": "Memory",
+      "default": "512m",
+      "description": "Java heap, such as 512m or 1g."
+    },
+    "LOGSTASH_BEATS_PORT": {
+      "type": "number",
+      "title": "Beats port",
+      "default": 5044,
+      "description": "Host port for Beats."
+    },
+    "LOGSTASH_JSON_PORT": {
+      "type": "number",
+      "title": "JSON port",
+      "default": 5000,
+      "description": "Host port for JSON lines over TCP."
+    },
+    "LOGSTASH_BIND": {
+      "type": "string",
+      "title": "Listen address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/wireguard"
+displayName: WireGuard (wg-easy)
+version: 15.5.0
+kind: service
+description: WireGuard VPN with the wg-easy web panel to create, disable and remove each person's access.
+license: AGPL-3.0-only
+homepage: https://wg-easy.github.io/wg-easy
+categories: [networking]
+tags: [wireguard, wg-easy, vpn, users]
+os: [linux]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/loki"
+displayName: Loki
+version: 3.7.11
+kind: service
+description: Grafana Loki log database on one server, with a retention period and a persistent volume.
+license: AGPL-3.0-only
+homepage: https://grafana.com/oss/loki
+categories: [observability]
+tags: [loki, logs, grafana]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

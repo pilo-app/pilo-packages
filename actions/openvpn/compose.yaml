@@ -1,0 +1,41 @@
+services:
+  pritunl:
+    image: ghcr.io/jippi/docker-pritunl:1.34.4822.59-minimal@sha256:54daeee8863eb05fd4630c610dd521ab5acc12ff03e099b60ac06d737423d91f
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PRITUNL_MONGODB_URI: mongodb://mongo:27017/pritunl
+    ports:
+      - "${OPENVPN_PORT:-1194}:${OPENVPN_PORT:-1194}/udp"
+      - "${OPENVPN_UI_BIND:-127.0.0.1}:${OPENVPN_UI_PORT:-9443}:443"
+    volumes:
+      - data:/var/lib/pritunl
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      - net.ipv4.ip_forward=1
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--no-check-certificate", "-O", "/dev/null", "https://127.0.0.1/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+
+  # Reachable only by Pritunl, on the network of this package: no port is published.
+  mongo:
+    image: mongo:8.0@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
+    restart: unless-stopped
+    volumes:
+      - db:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+volumes:
+  data:
+  db:

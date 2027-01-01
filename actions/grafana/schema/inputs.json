@@ -31,6 +31,11 @@
       "title": "Listen address",
       "default": "127.0.0.1",
       "description": "127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network."
+    },
+    "GRAFANA_LOKI_URL": {
+      "type": "string",
+      "title": "Loki address",
+      "description": "Adds Loki as a data source. With a Board Network, such as http://loki:3100."
     }
   },
   "additionalProperties": false

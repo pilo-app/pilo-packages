@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "GITLAB_URL": {
+      "type": "string",
+      "title": "GitLab address",
+      "description": "Such as https://gitlab.com."
+    },
+    "GITLAB_RUNNER_NAME": {
+      "type": "string",
+      "title": "Name",
+      "default": "pilo-runner",
+      "description": "The runner's name."
+    },
+    "GITLAB_RUNNER_IMAGE": {
+      "type": "string",
+      "title": "Default image",
+      "default": "alpine:3",
+      "description": "Image of jobs that name none."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "GITLAB_URL"
+  ]
+}

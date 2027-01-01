@@ -1,0 +1,25 @@
+services:
+  wg-easy:
+    image: ghcr.io/wg-easy/wg-easy:15.5.0@sha256:071f79a639e9361123a5e57733107320207b844ddbbd92dfa6962f541fe8aac8
+    restart: unless-stopped
+    environment:
+      INIT_ENABLED: "true"
+      INIT_USERNAME: ${WIREGUARD_ADMIN_USER:-admin}
+      INIT_PASSWORD: ${WIREGUARD_ADMIN_PASSWORD:?WIREGUARD_ADMIN_PASSWORD is required}
+      INIT_HOST: ${WIREGUARD_HOST:?WIREGUARD_HOST is required}
+      INIT_PORT: ${WIREGUARD_PORT:-51820}
+      INSECURE: ${WIREGUARD_UI_INSECURE:-true}
+      DISABLE_IPV6: "true"
+    ports:
+      - "${WIREGUARD_PORT:-51820}:${WIREGUARD_PORT:-51820}/udp"
+      - "${WIREGUARD_UI_BIND:-127.0.0.1}:${WIREGUARD_UI_PORT:-51821}:51821"
+    volumes:
+      - data:/etc/wireguard
+    # Creating the interface loads the kernel module by itself, so SYS_MODULE is not asked for.
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1
+volumes:
+  data:

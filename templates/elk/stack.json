@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "package": "@pilo/elasticsearch@9.6.0"
+    },
+    {
+      "id": "logstash",
+      "name": "Logstash",
+      "package": "@pilo/logstash@9.6.0"
+    },
+    {
+      "id": "kibana",
+      "name": "Kibana",
+      "package": "@pilo/kibana@9.6.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "logstash",
+      "target": "elasticsearch"
+    },
+    {
+      "source": "kibana",
+      "target": "elasticsearch"
+    }
+  ]
+}

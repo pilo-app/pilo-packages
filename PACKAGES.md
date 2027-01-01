@@ -1,8 +1,8 @@
 # Packages
 
-150 packages are on the list.
+156 packages are on the list.
 
-48 packages are written; nothing is published yet. Order: databases and proxies first, then channels, then Templates.
+62 packages are written. Order: databases and proxies first, then channels, then Templates.
 
 Written packages have a page in the [wiki](docs/README.md).
 
@@ -55,7 +55,10 @@ store that is maintained will take its place.
 | `@pilo/static-site` | Static site publishing                   | planned |
 | `@pilo/cloudflared` | Cloudflare Tunnel                        | planned |
 | `@pilo/tailscale`   | Tailscale node                           | planned |
-| `@pilo/wireguard`   | WireGuard                                | planned |
+| `@pilo/wireguard`   | WireGuard with the wg-easy panel         | written |
+| `@pilo/openvpn`     | OpenVPN with the Pritunl panel           | written |
+| `@pilo/headscale`   | Headscale with the Headplane panel       | written |
+| `@pilo/netbird`     | NetBird with HTTPS                       | written |
 | `@pilo/coredns`     | CoreDNS                                  | planned |
 | `@pilo/pihole`      | Pi-hole                                  | planned |
 
@@ -97,16 +100,18 @@ store that is maintained will take its place.
 | --------------------- | ------------------------------------ | ------- |
 | `@pilo/grafana`       | Grafana                              | written |
 | `@pilo/prometheus`    | Prometheus                           | written |
-| `@pilo/loki`          | Loki                                 | planned |
-| `@pilo/promtail`      | Promtail                             | planned |
+| `@pilo/loki`          | Loki                                 | written |
+| `@pilo/promtail`      | Promtail, replaced by Alloy          | dropped |
 | `@pilo/alertmanager`  | Alertmanager                         | planned |
-| `@pilo/node-exporter` | Node exporter                        | planned |
+| `@pilo/node-exporter` | Node exporter                        | written |
+| `@pilo/alloy`         | Grafana Alloy, container logs to Loki | written |
 | `@pilo/cadvisor`      | cAdvisor                             | planned |
 | `@pilo/uptime-kuma`   | Uptime Kuma                          | written |
 | `@pilo/netdata`       | Netdata                              | planned |
 | `@pilo/tempo`         | Tempo                                | planned |
 | `@pilo/jaeger`        | Jaeger                               | planned |
-| `@pilo/kibana`        | Kibana                               | planned |
+| `@pilo/kibana`        | Kibana                               | written |
+| `@pilo/logstash`      | Logstash                             | written |
 | `@pilo/sentry`        | Sentry (self-hosted)                 | planned |
 | `@pilo/portainer`     | Portainer                            | planned |
 | `@pilo/watchtower`    | Watchtower image updates             | planned |
@@ -118,8 +123,8 @@ store that is maintained will take its place.
 | ---------------------- | ---------------------- | ------- |
 | `@pilo/gitea`          | Gitea                  | written |
 | `@pilo/forgejo`        | Forgejo                | planned |
-| `@pilo/gitlab-runner`  | GitLab Runner          | planned |
-| `@pilo/github-runner`  | GitHub Actions runner  | planned |
+| `@pilo/gitlab-runner`  | GitLab Runner          | written |
+| `@pilo/github-runner`  | GitHub Actions runner  | written |
 | `@pilo/drone`          | Drone CI               | planned |
 | `@pilo/registry`       | Docker registry        | planned |
 | `@pilo/harbor`         | Harbor                 | planned |
@@ -210,8 +215,9 @@ store that is maintained will take its place.
 | `@pilo/rails-postgres`      | Rails + Postgres + Redis           | planned |
 | `@pilo/wordpress-mariadb`   | WordPress + MariaDB + Caddy        | planned |
 | `@pilo/proxy-app-db`        | Reverse proxy + app + database     | planned |
-| `@pilo/monitoring`          | Grafana + Prometheus + Loki        | planned |
-| `@pilo/elk`                 | Elasticsearch + Kibana             | planned |
+| `@pilo/monitoring`          | Grafana + Prometheus + Loki        | written |
+| `@pilo/logging`             | Loki + Alloy + Grafana             | written |
+| `@pilo/elk`                 | Elasticsearch + Kibana             | written |
 | `@pilo/ghost-blog`          | Ghost + MySQL                      | planned |
 | `@pilo/nextcloud-stack`     | Nextcloud + Postgres + Redis       | planned |
 | `@pilo/gitea-stack`         | Gitea + Postgres + runner          | planned |

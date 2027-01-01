@@ -1,0 +1,26 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/openvpn"
+displayName: OpenVPN (Pritunl)
+version: 1.34.4822
+kind: service
+description: OpenVPN server with the Pritunl web panel for organisations and users, with its own MongoDB.
+license: LicenseRef-Pritunl
+homepage: https://pritunl.com
+categories: [networking]
+tags: [openvpn, pritunl, vpn, users]
+os: [linux]
+arch: [amd64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: ingress
+  mounts: [volumes]
+  privileged: false
+  hostAdmin: false
+lifecycle:
+  deploy: scripts/deploy.sh
+  operators:
+    first-password: scripts/operators/first-password.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

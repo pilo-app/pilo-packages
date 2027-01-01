@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "HEADSCALE_URL": {
+      "type": "string",
+      "title": "Public URL",
+      "description": "The HTTPS address devices connect to, such as https://vpn.example.com."
+    },
+    "HEADSCALE_PORT": {
+      "type": "number",
+      "title": "Server port",
+      "default": 8080,
+      "description": "The Host port Headscale is published on, over plain HTTP."
+    },
+    "HEADSCALE_BIND": {
+      "type": "string",
+      "title": "Server address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps it on the Host, for a proxy with HTTPS in front."
+    },
+    "HEADSCALE_DNS_DOMAIN": {
+      "type": "string",
+      "title": "Device domain",
+      "default": "tail.internal",
+      "description": "Domain of the names devices get. It must differ from the domain of the public URL."
+    },
+    "HEADPLANE_PORT": {
+      "type": "number",
+      "title": "Panel port",
+      "default": 3000,
+      "description": "The Host port of the web panel."
+    },
+    "HEADPLANE_BIND": {
+      "type": "string",
+      "title": "Panel address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps the panel on the Host. Any other address needs an HTTPS proxy in front."
+    },
+    "HEADPLANE_URL": {
+      "type": "string",
+      "title": "Panel URL",
+      "description": "The address the panel is opened at, if not through SSH on localhost."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "HEADSCALE_URL"
+  ]
+}

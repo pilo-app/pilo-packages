@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "description": "Address devices connect to."
+    },
+    "panel_url": {
+      "type": "string",
+      "description": "Address of the web panel."
+    }
+  },
+  "additionalProperties": false
+}

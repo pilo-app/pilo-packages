@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ALLOY_LOKI_URL": {
+      "type": "string",
+      "title": "Loki address",
+      "default": "http://loki:3100",
+      "description": "Where logs are sent. With a Board Network, Loki is reached by its Node's name."
+    }
+  },
+  "additionalProperties": false
+}

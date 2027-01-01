@@ -1,0 +1,24 @@
+apiVersion: action.pilo.dev/v1alpha1
+name: "@pilo/alloy"
+displayName: Grafana Alloy
+version: 1.23.0
+kind: service
+description: Grafana Alloy that sends the logs of every container on the Host to Loki.
+license: Apache-2.0
+homepage: https://grafana.com/oss/alloy
+categories: [observability]
+tags: [alloy, logs, loki, promtail]
+os: [linux, macos]
+arch: [amd64, arm64]
+requires:
+  capabilities: [docker, compose]
+permissions:
+  network: egress
+  mounts: [volumes, docker-socket]
+  privileged: false
+  hostAdmin: true
+lifecycle:
+  deploy: scripts/deploy.sh
+inputs: schema/inputs.json
+outputs: schema/outputs.json
+secrets: schema/secrets.json

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "WIREGUARD_HOST": {
+      "type": "string",
+      "title": "Public address",
+      "description": "Domain or IP address of the Host that devices connect to. Read on the first start only."
+    },
+    "WIREGUARD_PORT": {
+      "type": "number",
+      "title": "VPN port",
+      "default": 51820,
+      "description": "UDP port devices connect to. Read on the first start only."
+    },
+    "WIREGUARD_ADMIN_USER": {
+      "type": "string",
+      "title": "Panel user",
+      "default": "admin",
+      "description": "Name of the panel's administrator. Read on the first start only."
+    },
+    "WIREGUARD_UI_PORT": {
+      "type": "number",
+      "title": "Panel port",
+      "default": 51821,
+      "description": "The Host port of the web panel."
+    },
+    "WIREGUARD_UI_BIND": {
+      "type": "string",
+      "title": "Panel address",
+      "default": "127.0.0.1",
+      "description": "127.0.0.1 keeps the panel on the Host. Any other address needs an HTTPS proxy in front: sign-in over plain HTTP is refused."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "WIREGUARD_HOST"
+  ]
+}

@@ -4,12 +4,12 @@
 
 # <img src="../actions/grafana/icon.svg" width="32" height="32" alt=""> Grafana
 
-Grafana 13 with a required admin password, a persistent volume and an optional Prometheus data source.
+Grafana 13 with a required admin password, a persistent volume and an optional Prometheus and Loki data sources.
 
 |  |  |
 | --- | --- |
 | Package | `@pilo/grafana` |
-| Version | `13.4.1` |
+| Version | `13.4.2` |
 | Kind | service |
 | Runs on | linux, macos (amd64, arm64) |
 | Host needs | `docker`, `compose` |
@@ -37,6 +37,7 @@ To chart a Prometheus Node, set `GRAFANA_PROMETHEUS_URL` (for example `http://ho
 | `GRAFANA_ROOT_URL` | `` | The address people open Grafana at, so links and redirects are right behind a proxy. Empty uses the Host port. |
 | `GRAFANA_PORT` | `3000` | The Host port Grafana is published on. |
 | `GRAFANA_BIND` | `127.0.0.1` | 127.0.0.1 keeps it on the Host; 0.0.0.0 opens it to the network. |
+| `GRAFANA_LOKI_URL` | none | Adds Loki as a data source. With a Board Network, such as http://loki:3100. |
 
 ### Secrets
 
@@ -69,4 +70,4 @@ The image is pinned by digest. Dashboards, users and plugins live on the volume;
 
 ## See also
 
-More in Observability: [OpenObserve](openobserve.md) · [Prometheus](prometheus.md) · [Uptime Kuma](uptime-kuma.md)
+More in Observability: [Grafana Alloy](alloy.md) · [Kibana](kibana.md) · [Logstash](logstash.md) · [Loki](loki.md) · [Node exporter](node-exporter.md) · [OpenObserve](openobserve.md) · [Prometheus](prometheus.md) · [Uptime Kuma](uptime-kuma.md)
